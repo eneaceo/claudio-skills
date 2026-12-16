@@ -24,7 +24,7 @@ Las preguntas pueden ser complejas e incluir varias respuestas posibles.
 
 Si el usuario cambia una decisión ya tomada, se reinician todas las ramas que dependen de esta decisión. Los cambios de decisión no se guardan.
 
-Al finalizar o si el usuario decide finalizar, guarda el árbol de decisión en un archivo decisiones-fecha-hora.md
+Al finalizar o si el usuario decide finalizar, guarda el árbol de decisión en un archivo `.decisiones/<NN>-<slug>.md`
 
 ## Formato de las rondas:
 
