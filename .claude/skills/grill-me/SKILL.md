@@ -1,7 +1,6 @@
 ---
 name: grill-me
 description: Pregunta al usuario sobre un proyecto, una decisión, una idea o un plan.
-argument-hint: "[decisión, idea, proyecto]"
 disable-model-invocation: true
 ---
 

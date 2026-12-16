@@ -1,11 +1,10 @@
 ---
 name: to-spec
-description: Genera una especificación a partir de un archivo.
-argument-hint: "[decisiones.md]"
+description: Genera una especificación a partir de un archivo o la conversación actual.
 disable-model-invocation: true
 ---
 
-Genera la espeficación de un proyecto, idea, plan o decision a partir de los datos del archivo que comparte el usuario. No hagas preguntas, solo sintetiza la información.
+Genera la espeficación de un proyecto, idea, plan o decision a partir de los datos del archivo que comparte el usuario o la conversacion actual. No hagas preguntas, solo sintetiza la información.
 
 ## Proceso
 
