@@ -1,6 +1,6 @@
 # Claudio skills
 
-Skills en castellano para mister claudio para llevar una funcionalidad desde la idea hasta el código revisado: decidir, especificar, dividir en tickets, implementar y revisar.
+Skills en castellano para mister claudio para llevar una funcionalidad desde la idea hasta el código revisado.
 
 Están basadas en [mattpocock/skills](https://github.com/mattpocock/skills), adaptadas al castellano y a un flujo que guarda todo en archivos locales, sin gestor de incidencias.
 
@@ -25,7 +25,7 @@ Si el trabajo es pequeño, puedes saltarte pasos. `/implement` acepta una especi
 | [`to-spec`](.claude/skills/to-spec/SKILL.md) | Convierte las decisiones o la conversación en una especificación: historias de usuario, decisiones de implementación y puntos de test. | `.especificaciones/NN-slug.md` |
 | [`to-tickets`](.claude/skills/to-tickets/SKILL.md) | Divide la especificación en tickets verticales de tipo tracer bullet. Cada ticket tiene sus bloqueantes y sus criterios de aceptación. | `.tickets/<funcionalidad>/NN-slug.md` |
 | [`implement`](.claude/skills/implement/SKILL.md) | Implementa un ticket en una rama nueva con ciclos de rojo a verde, pasa `code-review` y marca el ticket como `done`. | Rama con commits |
-| [`code-review`](.claude/skills/code-review/SKILL.md) | Revisa los cambios desde un commit o rama en tres ejes independientes: estándares, especificación y corrección. Cada eje se revisa en su propio subagente. | Informe por eje |
+| [`review`](.claude/skills/code-review/SKILL.md) | Revisa los cambios desde un commit o rama en tres ejes independientes: estándares, especificación y corrección. Cada eje se revisa en su propio subagente. | Informe por eje |
 | [`create-standards`](.claude/skills/create-standards/SKILL.md) | Genera `CODING_STANDARDS.md` y `CLAUDE.md` a partir del código y las tecnologías del proyecto. `code-review` usa esas reglas en el eje de estándares. | `CODING_STANDARDS.md`, `CLAUDE.md` |
 | [`unslop`](.claude/skills/unslop/SKILL.md) | Quita de un texto en castellano los rasgos típicos de la escritura generada por IA. | Texto o archivo corregido |
 
