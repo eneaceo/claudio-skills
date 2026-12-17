@@ -28,7 +28,3 @@ Si el trabajo es pequeño, puedes saltarte pasos. `/implement` acepta una especi
 | [`review`](.claude/skills/code-review/SKILL.md) | Revisa los cambios desde un commit o rama en tres ejes independientes: estándares, especificación y corrección. Cada eje se revisa en su propio subagente. | Informe por eje |
 | [`create-standards`](.claude/skills/create-standards/SKILL.md) | Genera `CODING_STANDARDS.md` y `CLAUDE.md` a partir del código y las tecnologías del proyecto. `code-review` usa esas reglas en el eje de estándares. | `CODING_STANDARDS.md`, `CLAUDE.md` |
 | [`unslop`](.claude/skills/unslop/SKILL.md) | Quita de un texto en castellano los rasgos típicos de la escritura generada por IA. | Texto o archivo corregido |
-
-## Créditos
-
-El flujo y buena parte de las ideas vienen de [mattpocock/skills](https://github.com/mattpocock/skills), de Matt Pocock.
