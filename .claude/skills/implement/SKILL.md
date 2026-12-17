@@ -26,7 +26,7 @@ Implementa un solo ticket por sesión. Si recibes una especificación que no cab
 
    Ejecuta con regularidad la comprobación de tipos y los tests afectados. Haz commits pequeños que funcionen por sí solos.
 
-6. Haz commit de todo lo pendiente. Llama a la herramienta Skill con `code-review`, pasando la rama base y la ruta del ticket. Corrige en commits nuevos los hallazgos de gravedad alta y media que estén dentro del alcance. Anota el resto.
+6. Haz commit de todo lo pendiente. Llama a la herramienta Skill con `review`, pasando la rama base y la ruta del ticket. Corrige en commits nuevos los hallazgos de gravedad alta y media que estén dentro del alcance. Anota el resto.
 
 7. Ejecuta la comprobación de tipos y la batería completa de tests. Si algo falla por tus cambios, corrígelo y repite.
 
