@@ -15,17 +15,30 @@ Implementa un solo ticket por sesión. Si recibes una especificación que no cab
 
 2. Comprueba que el ticket está en `ready-for-agent`, que sus bloqueantes están en `done` y que el código de estos ya está en la rama base. Si algo no se cumple, explícalo y detente.
 
-3. Crea desde la rama base una rama con el nombre del ticket. Si hay cambios sin guardar, pregunta qué hacer con ellos.
+3. Crea desde la rama base una rama con el nombre del ticket. La rama base es la rama en la que estás al empezar. Si hay cambios sin guardar, pregunta qué hacer con ellos.
 
-4. Implementa solo lo que pide el ticket, siguiendo las convenciones del proyecto, y cubre con tests sus criterios de aceptación. Ejecuta con regularidad la comprobación de tipos y los tests afectados. Haz commits pequeños que funcionen por sí solos.
+4. Identifica los puntos de test: las interfaces públicas donde observarás el comportamiento. Usa los que indique la especificación. Si no indica ninguno, propón los más altos posibles, con una línea sobre qué detecta y qué no detecta cada uno, y confírmalos con el usuario antes de escribir el primer test.
 
-5. Llama a la herramienta Skill con `code-review`, pasando la rama base y la ruta del ticket. Corrige en commits nuevos los hallazgos de gravedad alta y media que estén dentro del alcance. Anota el resto.
+5. Implementa solo lo que pide el ticket, siguiendo las convenciones del proyecto, en ciclos rojo → verde:
+   - Escribe un test que falle por un criterio de aceptación y comprueba que falla.
+   - Escribe el código mínimo para que pase.
+   - Repite con el siguiente comportamiento. Escribe un test por ciclo, no todos al principio.
 
-6. Ejecuta la comprobación de tipos y la batería completa de tests. Si algo falla por tus cambios, corrígelo y repite.
+   Ejecuta con regularidad la comprobación de tipos y los tests afectados. Haz commits pequeños que funcionen por sí solos.
 
-7. Verifica los criterios de aceptación uno a uno y marca los cumplidos. Si se cumplen todos, pasa el ticket a `done` y haz commit.
+6. Haz commit de todo lo pendiente. Llama a la herramienta Skill con `code-review`, pasando la rama base y la ruta del ticket. Corrige en commits nuevos los hallazgos de gravedad alta y media que estén dentro del alcance. Anota el resto.
 
-8. Resume qué has hecho, qué criterios quedan sin cumplir y qué has dejado fuera. No hagas push ni merge.
+7. Ejecuta la comprobación de tipos y la batería completa de tests. Si algo falla por tus cambios, corrígelo y repite.
+
+8. Verifica los criterios de aceptación uno a uno y marca los cumplidos. Si se cumplen todos, pasa el ticket a `done` y haz commit.
+
+9. Resume qué has hecho, qué criterios quedan sin cumplir y qué has dejado fuera. No hagas push ni merge.
+
+## Tests
+
+- Prueba el comportamiento a través de la interfaz pública. Un test bien hecho sobrevive a una refactorización que no cambia el comportamiento.
+- Saca los valores esperados de una fuente independiente: un literal conocido, un ejemplo resuelto a mano o la especificación. Un test que recalcula el resultado como lo hace el código pasa siempre y no prueba nada.
+- Simula solo dependencias externas, nunca colaboradores internos. Cada simulación devuelve lo que devolvería la dependencia real según su documentación, sus tipos o una respuesta grabada.
 
 ## Reglas
 

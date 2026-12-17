@@ -5,7 +5,9 @@ argument-hint: "[ruta a la especificación]"
 disable-model-invocation: true
 ---
 
-Transforma la especificación que comparte el usuario, o la conversación actual, en tickets de tipo tracer bullet.
+Fuente: $ARGUMENTS
+
+Transforma la especificación indicada o, si no hay ninguna, la conversación actual, en tickets de tipo tracer bullet.
 Cada ticket lo implementará un agente que no ha visto esta conversación: todo lo que necesite debe estar en el ticket o enlazado desde él.
 
 ## Proceso
@@ -20,7 +22,7 @@ Cada ticket lo implementará un agente que no ha visto esta conversación: todo 
 
 5. Presenta el resumen e itera hasta que el usuario lo apruebe. No escribas archivos antes.
 
-6. Guarda los tickets en `.tickets/<funcionalidad>/<NN>-<slug>.md`, numerados de modo que los bloqueantes vayan primero. No sobrescribas tickets existentes.
+6. Guarda los tickets en `.tickets/<funcionalidad>/<NN>-<slug>.md`, un archivo por ticket, numerados de modo que los bloqueantes vayan primero. No sobrescribas tickets existentes. Indica qué tickets pueden empezarse ya y sugiere `/implement <ruta>` para cada uno, en una sesión nueva.
 
 ## Reglas de división
 
@@ -29,13 +31,18 @@ Cada ticket lo implementará un agente que no ha visto esta conversación: todo 
 - Cada slice cabe en una ventana de contexto nueva. Divídela si reúne varios comportamientos demostrables por separado.
 - Un ticket bloquea a otro solo si de verdad impide empezarlo.
 - Excepción: un refactor previo no tiene que ser vertical. Va primero, no cambia el comportamiento y deja los tests en verde.
+- Excepción: un refactor amplio (renombrar una columna, cambiar el tipo de un símbolo compartido) que rompe muchos usos a la vez se divide en expandir y contraer:
+  1. Expandir: añade la forma nueva junto a la antigua, sin romper nada.
+  2. Migrar: mueve los usos en lotes (por paquete o por directorio), un ticket por lote, cada uno bloqueado por el de expandir. Los tests siguen en verde porque la forma antigua existe.
+  3. Contraer: elimina la forma antigua cuando nadie la use, en un ticket bloqueado por todos los lotes.
+- Describe comportamiento, no rutas de archivos ni código, porque quedan obsoletos enseguida. Se admite un fragmento de un prototipo si fija una decisión con más precisión que el texto.
 
 ## Resumen para el usuario
 
 Lista numerada. Para cada ticket:
 
 - Título: nombre corto y descriptivo
-- Bloqueado por: tickets que deben completarse antes, o "ninguno"
+- Bloqueado por: tickets que deben completarse antes, o «ninguno»
 - Qué aporta: el comportamiento de extremo a extremo que hace funcionar
 
 Indica los requisitos que hayas dejado fuera y por qué. Después pregunta al usuario si cambiaría la granularidad, las dependencias o la división.
@@ -53,7 +60,7 @@ Ejemplo:
 
 - Estado: ready-for-agent
 - Bloqueado por: 02 (ver-elemento)
-- Especificación: `docs/specs/elementos.md`
+- Especificación: `.especificaciones/01-elementos.md`
 
 ## Qué construir
 
@@ -77,4 +84,4 @@ El usuario abre un elemento que ya existe, cambia uno o varios datos y guarda. A
 - [ ] Si un dato no es válido, no se guarda nada y se indica cuál y por qué
 - [ ] Tras un error de validación, conserva lo que había escrito
 - [ ] Si cancela, el elemento queda como estaba
-- [ ] Hay tests automáticos del guardado válido, el inválido y la cancelación
+- [ ] Hay tests automáticos del guardado válido, el inválido y la cancelación

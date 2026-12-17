@@ -64,16 +64,20 @@ Reúne los archivos que documenten cómo escribir el código, como `CLAUDE.md`, 
 
 Lánzalos a la vez y espera todos los informes. Incluye en cada prompt los comandos de cambios, archivos sin seguimiento y commits, más estas instrucciones comunes:
 
-> No modifiques nada. Informa solo de problemas introducidos por estos cambios y compruébalos en el código antes de incluirlos. En cada hallazgo indica archivo y línea, qué ocurre, por qué importa y su gravedad: alta (no debe fusionarse así), media (conviene corregirlo) o baja (mejora opcional). Omite lo que ya comprueben las herramientas. Si no hay hallazgos, dilo.
+> Haz la revisión tú mismo: no invoques la skill `code-review` ni lances otros subagentes. No modifiques nada. Informa solo de problemas introducidos por estos cambios y compruébalos en el código antes de incluirlos. En cada hallazgo indica archivo y línea, qué ocurre, por qué importa y su gravedad: alta (no debe fusionarse así), media (conviene corregirlo) o baja (mejora opcional). Omite lo que ya comprueben las herramientas. Si no hay hallazgos, dilo.
 
 Añade a cada uno:
 
-- Estándares: la lista de archivos de estándares y la base de smells íntegra. «Informa de las infracciones de estándares documentados, citando archivo y regla, y de los smells, citando el fragmento. Los smells nunca tienen gravedad alta.»
+- Estándares: la lista de archivos de estándares y la base de smells íntegra. «Informa de las infracciones de estándares documentados, citando archivo y regla, y de los smells, citando el fragmento. Respeta las excepciones marcadas en el código con `excepción-estándar: <motivo>`. Los smells nunca tienen gravedad alta.»
 - Especificación: la ruta o el contenido del ticket o la especificación. «Informa de requisitos que falten o estén incompletos, comportamiento que no se haya pedido y requisitos mal implementados. Cita el requisito en cada hallazgo, salvo en lo no pedido.»
 - Corrección: «Busca errores de lógica, casos límite, errores sin gestionar, concurrencia, pérdida de datos, fallos de seguridad y comportamiento nuevo sin tests. Describe la entrada o el estado concreto que provoca cada fallo.»
 
-### 5. Presentar los resultados
+### 5. Comprobar los hallazgos graves
+
+El informe de un subagente es una hipótesis. Abre el archivo y la línea de cada hallazgo de gravedad alta y comprueba que el problema existe. Descarta los que no se sostengan y corrige la cita o la gravedad de los que estén mal descritos. Indica en el informe cuántos has descartado.
+
+### 6. Presentar los resultados
 
 Muestra los informes bajo `## Estándares`, `## Especificación` y `## Corrección`, con una limpieza ligera. No fusiones ni reordenes hallazgos entre ejes: un eje sin problemas no debe ocultar los de otro.
 
-Termina con una línea: hallazgos por eje y el más grave de cada uno. No elijas un ganador entre ejes.
+Termina con una línea: hallazgos por eje y el más grave de cada uno. No elijas un ganador entre ejes.

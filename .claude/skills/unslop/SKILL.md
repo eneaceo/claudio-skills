@@ -9,7 +9,16 @@ disable-model-invocation: true
 
 Texto: $ARGUMENTS
 
-Edita el texto para eliminar los patrones de IA. Busca los patrones de abajo y reescribe. Conserva el significado y el tono previsto.
+Edita el texto para eliminar los patrones de IA. Conserva el significado, los datos y el tono previsto. No añadas información.
+
+Deja intactos los bloques de código, las citas textuales, los nombres propios, los términos técnicos y los nombres de comandos o archivos.
+
+## Proceso
+
+1. Si recibes una ruta, lee el archivo completo. Si recibes texto, trabaja sobre él.
+2. Recorre las reglas de abajo una a una y aplica cada una a todo el texto.
+3. Relee el resultado y comprueba que no queda ningún caso de ninguna regla y que no has cambiado ningún dato.
+4. Si es un archivo, edítalo en su sitio. Si es texto, devuelve solo el texto corregido.
 
 ## Reglas
 
@@ -21,7 +30,7 @@ Edita el texto para eliminar los patrones de IA. Busca los patrones de abajo y r
 6. No fuerces las ideas en grupos de tres.
 7. Un solo nombre para cada cosa, aunque se repita. No busques sinónimos para evitar la repetición.
 8. Nada de «desde X hasta Y» si X e Y no forman una escala real.
-9. Nada de rayas, semirrayas ni guiones usados como raya, ni paréntesis en su lugar. La raya solo se admite en diálogos. Convierte el inciso en una frase aparte o, si es corto, ponlo entre comas
+9. Nada de rayas, semirrayas ni guiones usados como raya, ni paréntesis en su lugar. La raya solo se admite en diálogos. Convierte el inciso en una frase aparte o, si es corto, ponlo entre comas.
 10. Los dos puntos van antes de una lista o un ejemplo, nunca en mitad de una frase como conector.
 11. No pongas en negrita cada nombre propio o sigla.
 12. Nada de etiqueta en negrita con dos puntos que repite la línea («**Rendimiento:** El rendimiento mejoró…»). Se admite un inicio en negrita que termine en punto y aporte información nueva.
@@ -38,7 +47,7 @@ Edita el texto para eliminar los patrones de IA. Busca los patrones de abajo y r
 23. Una idea por frase. Divide cualquier frase que obligue a releerla.
 24. Voz activa. Nombra quién hace la acción, salvo que se desconozca o no importe.
 25. Quita adverbios o usa un verbo más preciso. Da la cifra.
-26. Usa la palabra sencilla: «usar», no «utilizar» ni «apalancar». «hacer», no «realizar» ni «llevar a cabo».
+26. Usa la palabra sencilla: «usar», no «utilizar» ni «apalancar»; «hacer», no «realizar» ni «llevar a cabo».
 27. Nada de metáforas, aforismos, código personificado ni verbos figurados si existe una expresión literal.
 28. Escribe frases completas, con sus artículos y verbos. Escribe con palabras las flechas y las abreviaturas.
 29. Nada de gerundio de posterioridad: «Se reunieron, acordando un plan» → «Se reunieron y acordaron un plan».

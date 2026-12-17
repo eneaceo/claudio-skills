@@ -7,13 +7,13 @@ disable-model-invocation: true
 
 Tema: $ARGUMENTS
 
-Interroga al usuario por rondas hasta acordar todas las decisiones que cambian el resultado. Si el tema está vacío, usa la conversación actual, si tampoco la hay, pregúntale por él.
+Interroga al usuario por rondas hasta acordar todas las decisiones que cambian el resultado. Si el tema está vacío, usa la conversación actual. Si tampoco la hay, pregúntale por él.
 
 No implementes nada durante la sesión.
 
 ## Árbol de decisiones
 
-Acuerda primero con el usuario el objetivo, cómo se comprobará que se ha cumplido y qué queda fuera de alcance, esta es la raíz del árbol. Después, añade solo las decisiones necesarias para alcanzar el objetivo, cada una debajo de la decisión de la que depende, o de la raíz si no depende de ninguna otra.
+Acuerda primero con el usuario el objetivo, cómo se comprobará que se ha cumplido y qué queda fuera de alcance. Esa es la raíz del árbol. Después, añade solo las decisiones necesarias para alcanzar el objetivo, cada una debajo de la decisión de la que depende, o de la raíz si no depende de ninguna otra.
 
 La frontera son las decisiones pendientes cuyos prerrequisitos ya están acordados. Recalcúlala al inicio de cada ronda y pregunta solo por ella.
 
@@ -22,6 +22,8 @@ La frontera son las decisiones pendientes cuyos prerrequisitos ya están acordad
 - Haz hasta tres preguntas por ronda. Prioriza las que más ramas desbloquean.
 - Numera las preguntas de forma continua durante toda la sesión.
 - Da una respuesta recomendada en cada pregunta, con su porqué y su coste.
+- El usuario puede contestar con el número y la letra («4B») o con «ok» para aceptar todas las recomendaciones de la ronda.
+- Una pregunta cuya respuesta depende de otra de la misma ronda va en la ronda siguiente.
 - Pregunta solo si la respuesta cambia el resultado. Apunta los detalles menores y reversibles como supuestos.
 - Las preguntas sin responder siguen en la frontera. Si el usuario no sabe qué elegir, propón la recomendada y márcala como provisional si la acepta.
 
@@ -31,7 +33,7 @@ Si una respuesta es vaga, contradice otra decisión o un hecho, o tiene un riesg
 
 ## Hechos
 
-Averigua tú los hechos sobre el entorno (código, archivos, herramientas), al usuario le corresponden las decisiones. Haz directamente las consultas rápidas y usa un subagente para las búsquedas amplias. No preguntes nada que dependa de un hecho todavía sin comprobar.
+Averigua tú los hechos sobre el entorno (código, archivos, herramientas). Al usuario le corresponden las decisiones. Haz directamente las consultas rápidas y usa un subagente con contexto nuevo para las búsquedas amplias. Espera sus resultados antes de formular la ronda, porque lo que encuentre puede cambiar las preguntas. Pregunta solo lo que dependa de hechos ya comprobados.
 
 ## Cambios de decisión
 
@@ -39,9 +41,9 @@ Si el usuario cambia una decisión, revisa las que dependen de ella. Reabre las 
 
 ## Cierre
 
-Cuando la frontera esté vacía, presenta las decisiones y la lista de supuestos, y pide confirmación. Si el usuario corrige algo, vuelve a las rondas.
+La sesión termina cuando la frontera está vacía y todos los hechos están comprobados, cada uno con su fuente. Entonces presenta las decisiones y la lista de supuestos, y pide confirmación. Si el usuario corrige algo, vuelve a las rondas.
 
-Cuando confirme, o si decide terminar antes, guarda el resultado en `.decisiones/<NN>-<slug>.md` con el siguiente número libre.
+Cuando confirme, o si decide terminar antes, guarda el resultado en `.decisiones/<NN>-<slug>.md` con el siguiente número libre. Indica la ruta y sugiere el siguiente paso: `/to-spec <ruta>`.
 
 ## Formato de ronda
 
