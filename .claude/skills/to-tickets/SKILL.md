@@ -1,64 +1,80 @@
 ---
 name: to-tickets
-description: Transforma una especificacion o la conversacion actual en tickets de tipo tracer bullet.
+description: Transforma una especificación o la conversación actual en tickets de tipo tracer bullet.
+argument-hint: "[ruta a la especificación]"
 disable-model-invocation: true
 ---
 
-Transforma la especificación que comparte el usuario o la conversación actual en tickets de tipo tracer bullet.
+Transforma la especificación que comparte el usuario, o la conversación actual, en tickets de tipo tracer bullet.
+Cada ticket lo implementará un agente que no ha visto esta conversación: todo lo que necesite debe estar en el ticket o enlazado desde él.
 
 ## Proceso
 
-1. Recoge y lee todo el contexto de la conversación o archivo de especificaciones que el usuario comparte como argumento. 
+1. Lee completa la especificación o la conversación. Si falta información de algún tipo que pueda cambiar qué se construye o cómo se divide, pregunta antes de seguir.
 
-2. Explora la base de codigo, sino lo has hecho ya, para entender el estado actual del codigo.
+2. Explora el código, si no lo has hecho ya, para entender su estado actual. Usa en los tickets el vocabulario del proyecto.
 
-3. Busca oportunidades para refactorizar el codigo, si ofrece una mejora o hace la implementación mas sencilla.
+3. Identifica los refactors que simplifican este trabajo y proponlos como tickets. No modifiques código ni incluyas mejoras ajenas al objetivo.
 
-4. Boceta las vertical slices.
+4. Divide el trabajo según las reglas de abajo. Comprueba que cada requisito queda cubierto por algún ticket.
 
-5. Presenta al usuario un resumen de todos los tickets como una lista numerada. Itera hasta que el usuario lo apruebe.
+5. Presenta el resumen e itera hasta que el usuario lo apruebe. No escribas archivos antes.
 
-6. Guarda los tickets en `.tickets/<NN>-<slug>.md`.
+6. Guarda los tickets en `.tickets/<funcionalidad>/<NN>-<slug>.md`, numerados de modo que los bloqueantes vayan primero. No sobrescribas tickets existentes.
 
-## Formato de boceto de las vertical slices
+## Reglas de división
 
-Divide el trabajo en tickets de tipo tracer bullet, los cuales sean lo suficientemente pequeños como para que los pueda entender un desarrollador junior.
-Indica en cada ticket sus dependencias y bloqueos. Que tickets que deben completarse antes de poder empezarlo. Un ticket sin bloqueos puede empezarse de inmediato.
+- Cada slice es un camino estrecho pero COMPLETO a través de todas las capas que necesita (esquema, API, interfaz, tests). Es vertical, NO un corte de una sola capa.
+- Cada slice se puede demostrar o verificar por sí sola.
+- Cada slice cabe en una ventana de contexto nueva. Divídela si reúne varios comportamientos demostrables por separado.
+- Un ticket bloquea a otro solo si de verdad impide empezarlo.
+- Excepción: un refactor previo no tiene que ser vertical. Va primero, no cambia el comportamiento y deja los tests en verde.
 
-Reglas:
-- Cada slice es un camino estrecho pero COMPLETO a través de todas las capas de la estructura (esquema, API, interfaz, tests, etc). Es vertical, NO un corte horizontal de una sola capa.
-- Cada slice se puede demostrar o verificar sola.
-- Cada slice tiene el tamaño adecuado para caber en una única ventana de contexto nueva.
-- Si hace falta alguna refactorización previa, se hace primero.
+## Resumen para el usuario
 
-## Formato de resumen de tickets
-
-Presenta el resumen propuesto como una lista numerada. Para cada ticket, muestra:
+Lista numerada. Para cada ticket:
 
 - Título: nombre corto y descriptivo
-- Bloqueado por: qué otros tickets (si los hay) deben completarse antes
-- Qué aporta: el comportamiento de extremo a extremo que este ticket hace funcionar
+- Bloqueado por: tickets que deben completarse antes, o "ninguno"
+- Qué aporta: el comportamiento de extremo a extremo que hace funcionar
 
-Pregunta al usuario:
+Indica los requisitos que hayas dejado fuera y por qué. Después pregunta al usuario si cambiaría la granularidad, las dependencias o la división.
 
-- ¿Te parece adecuada la granularidad? (demasiado gruesa / demasiado fina)
-- ¿Son correctas las dependencias bloqueantes? ¿Depende cada ticket solo de los que realmente impiden empezarlo?
-- ¿Habría que fusionar algún ticket o dividirlo más?
+## Formato de ticket
 
-## Formato de tickets
+Estados:
+- `ready-for-agent`: definido por completo; puede empezarse cuando sus bloqueantes estén en `done`
+- `needs-human`: requiere una decisión o acción del usuario
+- `done`: todos los criterios cumplidos
+
+Ejemplo:
 
 # 03: editar-elemento
 
-- Qué construir: el usuario abre un elemento que ya existe, cambia uno o varios de sus datos y guarda. Al volver a consultarlo, ve los datos actualizados. Si algún dato no es válido, se le indica cuál y por qué, y no pierde lo que había escrito.
-
-- Bloqueado por: 01 (crear-elemento), 02 (ver-elemento)
-
 - Estado: ready-for-agent
+- Bloqueado por: 02 (ver-elemento)
+- Especificación: `docs/specs/elementos.md`
 
-[ ] El usuario puede iniciar la edición desde el elemento que está consultando
-[ ] Al empezar, ve los valores actuales del elemento
-[ ] Al guardar cambios válidos, recibe confirmación de que se han guardado
-[ ] Los cambios se mantienen al volver a consultar el elemento más tarde
-[ ] Si un dato no es válido, no se guarda nada y se indica qué debe corregir
-[ ] Si cancela, el elemento queda como estaba
+## Qué construir
 
+El usuario abre un elemento que ya existe, cambia uno o varios datos y guarda. Al volver a consultarlo, ve los datos actualizados. Si algún dato no es válido, se le indica cuál y por qué, y no pierde lo que había escrito.
+
+## Contexto y decisiones
+
+- Se aplican las mismas validaciones que al crear un elemento
+- Si dos usuarios editan a la vez, prevalece el último guardado
+
+## Fuera de alcance
+
+- Historial de cambios
+
+## Criterios de aceptación
+
+- [ ] El usuario puede iniciar la edición desde el elemento que está consultando
+- [ ] Al empezar, ve los valores actuales
+- [ ] Al guardar cambios válidos, recibe confirmación
+- [ ] Los cambios se mantienen al volver a consultar el elemento
+- [ ] Si un dato no es válido, no se guarda nada y se indica cuál y por qué
+- [ ] Tras un error de validación, conserva lo que había escrito
+- [ ] Si cancela, el elemento queda como estaba
+- [ ] Hay tests automáticos del guardado válido, el inválido y la cancelación

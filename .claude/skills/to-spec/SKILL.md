@@ -1,71 +1,71 @@
 ---
 name: to-spec
 description: Genera una especificación a partir de un archivo o la conversación actual.
+argument-hint: "[ruta a un archivo]"
 disable-model-invocation: true
 ---
 
-Genera la espeficación de un proyecto, idea, plan o decision a partir de los datos del archivo que comparte el usuario o la conversacion actual. No hagas preguntas, solo sintetiza la información.
+Fuente: $ARGUMENTS
+
+Sintetiza en una especificación el archivo indicado o, si no hay ninguno, la conversación actual.
+
+No entrevistes al usuario ni inventes requisitos: lo que falte o sea ambiguo va a "Pendiente". No reabras decisiones ya acordadas.
 
 ## Proceso
 
-1. Explora el repositorio o entorno para conocer el estado actual de la base de codigo, sino se ha hecho ya. 
+1. Lee la fuente completa y explora el código, si no lo has hecho ya, para conocer su estado actual.
 
-2. Prototipa la estructura del proyecto, dependencias, codigo, seguridad, etc. 
+2. Propón el diseño sin escribir código: módulos que se crean o modifican, sus interfaces, dependencias, seguridad y qué se testeará. Prioriza reutilizar lo que ya existe.
 
-3. Comprueba que el usuario esta de acuerdo con el protipo.
+3. Presenta un resumen del diseño y de lo pendiente. Ajústalo hasta que el usuario lo apruebe.
 
-3. Escribe la especificación siguiendo el formato proporcionada.
+4. Guarda la especificación en `.especificaciones/<NN>-<slug>.md`, con el siguiente número libre.
 
-4. Guardala en `.especificaciones/<NN>-<slug>.md`.
+## Formato de la especificación
 
-## Formato especificaciones
+# <Título>
 
-# Idea, plan, proyecto, decision o problema
+## Problema
 
-Idea, plan, proyecto, decision o problema que el usuario plantea desde su perspectiva.
+Qué problema u objetivo plantea el usuario, desde su perspectiva.
 
-# Solución
+## Solución
 
-La solución al problema, desde la perspectiva del usuario.
+Cómo se resuelve, desde la perspectiva del usuario, y cómo se comprobará que funciona.
 
-# Historias de usuario
+## Historias de usuario
 
-Listado de todas las historias de usuario necesarias para cubrir la solución.
-Las historias de usuario deben ser extremadamente detalladas y cubrir todos los aspectos de las funcionalides de la solución.
+Lista numerada que cubre toda la solución, incluidos errores y casos límite. Un solo comportamiento por historia, deducible de la fuente.
 
-Ejemplos:
-1. Como cliente de banca móvil, quiero ver el saldo de mis cuentas para poder tomar decisiones mejor informadas sobre mis gastos.
-2. Como cliente de una tienda online, quiero guardar productos en una lista de favoritos para poder encontrarlos fácilmente y comprarlos más adelante.
-3. ...
+1. Como cliente de una tienda online, quiero guardar productos en favoritos para encontrarlos fácilmente más adelante.
+2. Como cliente de una tienda online, quiero que se me avise si un favorito ya no está disponible para buscar una alternativa.
 
-# Decisiones de implementación
+## Decisiones de implementación
 
-Listado de todas las decisiones de implementacion.
+Cada decisión con su porqué. Incluye solo lo que aplique:
 
-Estas pueden ser:
-- Modulos que se construyen o modifican.
-- Interfaces de los modulos que se construyen o modifican.
-- Aclaraciones tecnicas para el desarrolaldor.
-- Decisiones de arquitectura.
-- Esquema de cambios.
-- Contratos API.
-- Interaciones especificas.
+- Módulos que se crean o modifican y sus interfaces
+- Arquitectura y dependencias
+- Cambios en el esquema de datos
+- Contratos de API
+- Seguridad y permisos
+- Interacciones específicas
 
-NO incluyas paths de archivos especificos o muestras de codigo.
+Marca con "(propuesta)" las que has añadido tú y el usuario ha aprobado en el paso 3. NO incluyas rutas de archivos ni código de implementación. Sí puedes describir la forma de los datos y los contratos.
 
-# Decisiones de Tests
+## Decisiones de tests
 
-Listado de las decisiones de test.
+- Qué módulos se testean y qué comportamientos. Solo comportamiento externo, no detalles de implementación.
+- Tests similares del proyecto que sirven de referencia.
 
-Estas pueden ser:
-- Descripcion de que hace un buen test (solo se testea el comportamiento exterior, no detalles de implementacion)
-- Que modulos se testearan.
-- Tests similares anteriores en la base de codigo.
+## Fuera de alcance
 
-# Fuera de alcance
+Lo que no cubre esta especificación.
 
-Listado de lo que esta fuera del alcance en esta especificación.
+## Pendiente
 
-# Notas adicionales
+Lagunas, ambigüedades y decisiones sin cerrar, con las historias a las que afectan. Si no hay, escribe "Nada".
 
-Notas adicionales sobre la especificacion, si fuera necesario.
+## Notas
+
+Solo si hacen falta.

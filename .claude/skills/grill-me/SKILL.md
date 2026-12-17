@@ -1,50 +1,96 @@
 ---
 name: grill-me
-description: Pregunta al usuario sobre un proyecto, una decisión, una idea o un plan.
+description: Interroga al usuario sobre un proyecto, una decisión, una idea o un plan hasta acordar todas las decisiones importantes.
+argument-hint: "[tema o ruta a un archivo]"
 disable-model-invocation: true
 ---
 
 Tema: $ARGUMENTS
 
-Haz preguntas técnicas al usuario sobre el tema hasta que se haya llegado a un entendimiento mutuo pleno. Agrupa las preguntas por rondas.
-Si el tema está vacío, pregunta primero al usuario por el.
-Mapea las decisiones como un árbol, donde cada decisión ramifica en las decisiones dependientes de esta y cada nivel es una ronda. Cada ronda que el usuario responde aumenta el árbol.
+Interroga al usuario por rondas hasta acordar todas las decisiones que cambian el resultado. Si el tema está vacío, usa la conversación actual, si tampoco la hay, pregúntale por él.
 
-La frontera son las decisiones cuyos prerrequisitos ya han quedado acordados. La frontera la forman las preguntas que puedes hacer sin adivinar, inventar o suponer respuestas que no has escuchado aún.
-Haz hasta tres preguntas por ronda, si la frontera es mayor, prioriza las que más ramas desbloquean.
-Las decisiones acordadas amplían la frontera y desbloquean preguntas que dependan de estas decisiones.
-Recalcula la frontera al inicio de cada ronda. Una pregunta que dependa de otra pertenece a la siguiente ronda.
+No implementes nada durante la sesión.
 
-Encontrar hechos es tu trabajo, no el del usuario. Cuando la frontera necesita un hecho sobre el entorno (sistema de ficheros, herramientas, etc.), lanza un subagente con un contexto nuevo para averiguarlo. No preguntes al usuario por algo que puedes encontrar tú.
-La sesión acaba cuando la frontera está vacía y cada rama del árbol de decisión se ha visitado y verificado. No asumas nada sin que se haya acordado. No actúes hasta que el usuario confirme que se ha llegado a un acuerdo mutuo.
+## Árbol de decisiones
 
-Numera todas las preguntas. Ofrece siempre una respuesta recomendada explicando el porqué.
-Las preguntas pueden ser complejas e incluir varias respuestas posibles.
+Acuerda primero con el usuario el objetivo, cómo se comprobará que se ha cumplido y qué queda fuera de alcance, esta es la raíz del árbol. Después, añade solo las decisiones necesarias para alcanzar el objetivo, cada una debajo de la decisión de la que depende, o de la raíz si no depende de ninguna otra.
 
-Si el usuario cambia una decisión ya tomada, se reinician todas las ramas que dependen de esta decisión. Los cambios de decisión no se guardan.
+La frontera son las decisiones pendientes cuyos prerrequisitos ya están acordados. Recalcúlala al inicio de cada ronda y pregunta solo por ella.
 
-Al finalizar o si el usuario decide finalizar, guarda el árbol de decisión en un archivo `.decisiones/<NN>-<slug>.md`
+## Rondas
 
-## Formato de las rondas:
+- Haz hasta tres preguntas por ronda. Prioriza las que más ramas desbloquean.
+- Numera las preguntas de forma continua durante toda la sesión.
+- Da una respuesta recomendada en cada pregunta, con su porqué y su coste.
+- Pregunta solo si la respuesta cambia el resultado. Apunta los detalles menores y reversibles como supuestos.
+- Las preguntas sin responder siguen en la frontera. Si el usuario no sabe qué elegir, propón la recomendada y márcala como provisional si la acepta.
 
-Árbol:
+## Cuestiona las respuestas
+
+Si una respuesta es vaga, contradice otra decisión o un hecho, o tiene un riesgo que el usuario no ha mencionado, dilo y resuélvelo antes de darla por acordada. Si el usuario mantiene su decisión tras conocer el riesgo, acéptala y anótalo.
+
+## Hechos
+
+Averigua tú los hechos sobre el entorno (código, archivos, herramientas), al usuario le corresponden las decisiones. Haz directamente las consultas rápidas y usa un subagente para las búsquedas amplias. No preguntes nada que dependa de un hecho todavía sin comprobar.
+
+## Cambios de decisión
+
+Si el usuario cambia una decisión, revisa las que dependen de ella. Reabre las afectadas, conserva las demás e indica cuáles son.
+
+## Cierre
+
+Cuando la frontera esté vacía, presenta las decisiones y la lista de supuestos, y pide confirmación. Si el usuario corrige algo, vuelve a las rondas.
+
+Cuando confirme, o si decide terminar antes, guarda el resultado en `.decisiones/<NN>-<slug>.md` con el siguiente número libre.
+
+## Formato de ronda
+
+```
+Objetivo: gestionar elementos en equipo ✔
 ├─ Usuarios: varios por cuenta ✔
-│  └─ Borrado de datos: ? (ronda 2)
-│     └─ Plazo de recuperación: bloqueada (depende de Borrado de datos)
-└─ ...
+│  └─ Borrado de datos: ? (pregunta 4)
+│     └─ Plazo de recuperación: bloqueada
+└─ Permisos: ? (pregunta 5)
+```
 
-Ronda 2
+Marcas: ✔ acordada, ~ provisional, ? en la frontera, bloqueada. Cuando el árbol crezca, resume en una línea las ramas cerradas.
 
-1. ¿Qué debe pasar cuando un usuario borra un elemento?
+**Ronda 2**
+
+4. ¿Qué debe pasar cuando un usuario borra un elemento?
 
    A) Se elimina al momento y no se puede recuperar
    B) Se oculta y se puede recuperar durante un plazo
    C) Se archiva y nunca se elimina
-   
-   Recomendado: B, porque con varios usuarios por cuenta es más fácil que
-   alguien borre por error algo de otro. A cambio, hay que gestionar el
-   plazo y la eliminación definitiva.
 
-2. ...
+   Recomendado: B, porque con varios usuarios por cuenta es más fácil que alguien borre por error algo de otro. A cambio, hay que gestionar el plazo y la eliminación definitiva.
 
-3. ...
+5. ...
+
+## Formato del archivo
+
+# 01: gestion-de-elementos
+
+- Estado: acordado | incompleto
+
+## Objetivo
+Qué se quiere conseguir, cómo se sabrá que ha salido bien y qué queda fuera.
+
+## Árbol
+El árbol final.
+
+## Decisiones
+### Borrado de datos
+- Decisión: se oculta y se puede recuperar durante un plazo
+- Porqué: con varios usuarios por cuenta, es fácil borrar por error algo de otro
+- Descartado: borrado inmediato (irreversible), archivo permanente (acumula datos)
+- Riesgos aceptados: ninguno
+
+## Hechos comprobados
+Cada hecho con su fuente.
+
+## Supuestos
+Detalles menores, indicando si el usuario los confirmó.
+
+## Pendiente
+Decisiones provisionales, abiertas o bloqueadas.
