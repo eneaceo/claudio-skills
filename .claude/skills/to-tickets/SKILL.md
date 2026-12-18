@@ -22,7 +22,7 @@ Cada ticket lo implementará un agente que no ha visto esta conversación: todo 
 
 5. Presenta el resumen e itera hasta que el usuario lo apruebe. No escribas archivos antes.
 
-6. Guarda los tickets en `.tickets/<funcionalidad>/<NN>-<slug>.md`, un archivo por ticket, numerados de modo que los bloqueantes vayan primero. No sobrescribas tickets existentes. Indica qué tickets pueden empezarse ya y sugiere `/implement <ruta>` para cada uno, en una sesión nueva.
+6. Guarda los tickets en `.tickets/todo/<funcionalidad>/<NN>-<slug>.md`, un archivo por ticket, numerados de modo que los bloqueantes vayan primero. No sobrescribas tickets existentes. Indica qué tickets pueden empezarse ya y sugiere `/implement <ruta>` para cada uno, en una sesión nueva.
 
 ## Reglas de división
 
@@ -85,4 +85,4 @@ El usuario abre un elemento que ya existe, cambia uno o varios datos y guarda. A
 - [ ] Si un dato no es válido, no se guarda nada y se indica cuál y por qué
 - [ ] Tras un error de validación, conserva lo que había escrito
 - [ ] Si cancela, el elemento queda como estaba
-- [ ] Hay tests automáticos del guardado válido, el inválido y la cancelación
+- [ ] Hay tests automáticos del guardado válido, el inválido y la cancelación
