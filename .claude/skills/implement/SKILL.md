@@ -30,7 +30,7 @@ Implementa un solo ticket por sesión. Si recibes una especificación que no cab
 
 7. Ejecuta la comprobación de tipos y la batería completa de tests. Si algo falla por tus cambios, corrígelo y repite.
 
-8. Verifica los criterios de aceptación uno a uno y marca los cumplidos. Si se cumplen todos, pasa el ticket a `done` y haz commit.
+8. Verifica los criterios de aceptación uno a uno y marca los cumplidos. Si se cumplen todos, pasa el ticket a `done`, haz commit, push y crea la Pull Request hacia la rama base.
 
 9. Resume qué has hecho, qué criterios quedan sin cumplir y qué has dejado fuera. No hagas push ni merge.
 

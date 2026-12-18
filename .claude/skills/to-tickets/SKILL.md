@@ -53,6 +53,7 @@ Estados:
 - `ready-for-agent`: definido por completo; puede empezarse cuando sus bloqueantes estén en `done`
 - `needs-human`: requiere una decisión o acción del usuario
 - `done`: todos los criterios cumplidos
+- `cerrado`: no se implementará porque se ha sustituido o descartado; el ticket explica por qué y enlaza lo que lo sustituye, si existe. Ningún ticket debe quedar bloqueado por uno cerrado.
 
 Ejemplo:
 
