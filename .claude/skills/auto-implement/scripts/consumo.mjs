@@ -1,12 +1,11 @@
 // Lee el consumo que guarda la barra de estado y lo compara con un umbral.
-// Uso: node consumo.mjs [umbral] [reserva]   (por defecto 85 y 0)
+// Uso, desde la raíz del proyecto: node consumo.mjs [umbral] [reserva]   (por defecto 85 y 0)
 // La reserva son los puntos del límite de 5 h que puede gastar el siguiente ticket.
 // Salida: 0 hay margen; 1 umbral alcanzado, o la reserva no cabe en el límite de 5 h; 2 sin datos.
 import { readFileSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { resolve } from 'node:path'
 
-const origen = resolve(dirname(fileURLToPath(import.meta.url)), '../../../consumo.json')
+const origen = resolve('.claude/consumo.json')
 const umbral = Number(process.argv[2] ?? 85)
 const reserva = Number(process.argv[3] ?? 0)
 if (Number.isNaN(umbral) || Number.isNaN(reserva)) {

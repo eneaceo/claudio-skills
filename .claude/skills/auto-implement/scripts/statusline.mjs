@@ -1,10 +1,8 @@
 // Barra de estado de Claude Code. Muestra el consumo y lo guarda en
-// .claude/consumo.json para que /auto-implement pueda consultarlo.
+// .claude/consumo.json del proyecto abierto, esté donde esté este script,
+// para que /auto-implement pueda consultarlo.
 import { writeFileSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
-
-const destino = resolve(dirname(fileURLToPath(import.meta.url)), '../../../consumo.json')
+import { join } from 'node:path'
 
 let entrada = ''
 for await (const trozo of process.stdin) entrada += trozo
@@ -16,6 +14,9 @@ try {
   process.stdout.write('consumo: sin datos')
   process.exit(0)
 }
+
+const proyecto = datos.workspace?.project_dir ?? datos.cwd ?? process.cwd()
+const destino = join(proyecto, '.claude', 'consumo.json')
 
 function porcentajeContexto(ventana) {
   if (!ventana) return null
