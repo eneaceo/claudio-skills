@@ -1,7 +1,7 @@
 ---
 name: to-spec
 description: Genera una especificación a partir de un archivo o la conversación actual.
-argument-hint: "[ruta a un archivo, p. ej. de .decisiones/]"
+argument-hint: "[ruta a un archivo, por ejemplo de .decisiones/]"
 disable-model-invocation: true
 ---
 
@@ -9,15 +9,15 @@ Fuente: $ARGUMENTS
 
 Sintetiza en una especificación el archivo indicado o, si no hay ninguno, la conversación actual.
 
-No entrevistes al usuario ni inventes requisitos: lo que falte o sea ambiguo va a «Pendiente». No reabras decisiones ya acordadas.
+No entrevistes al usuario ni inventes requisitos. Lo que falte o sea ambiguo va a «Pendiente». No reabras decisiones ya acordadas.
 
 ## Proceso
 
-1. Lee la fuente completa y explora el código, si no lo has hecho ya, para conocer su estado actual. Lee también `CLAUDE.md`, `AGENTS.md` y las decisiones documentadas de la zona que tocas (`.decisiones/`, ADR). Usa el vocabulario del proyecto y respeta esas decisiones.
+1. Lee la fuente completa y explora el código, si no lo has hecho ya, para conocer su estado actual. Lee también `CLAUDE.md`, `AGENTS.md` y las decisiones documentadas de la zona que tocas, en `.decisiones/` o en ADR. Usa el vocabulario del proyecto y respeta esas decisiones.
 
 2. Propón el diseño sin escribir código: módulos que se crean o modifican, sus interfaces, dependencias y seguridad. Prioriza reutilizar lo que ya existe.
 
-3. Propón los puntos de test: las interfaces públicas donde se observará el comportamiento. Prefiere los que ya existen y, entre ellos, el más alto. Cuantos menos puntos, mejor; lo ideal es uno. Propón uno nuevo solo si ninguno existente sirve.
+3. Propón los puntos de test, que son las interfaces públicas donde se observará el comportamiento. Prefiere los que ya existen y, entre ellos, el más alto. Cuantos menos puntos, mejor; lo ideal es uno. Propón uno nuevo solo si ninguno existente sirve.
 
 4. Presenta un resumen del diseño, de los puntos de test y de lo pendiente. Ajústalo hasta que el usuario lo apruebe.
 
@@ -44,7 +44,7 @@ Lista numerada que cubre toda la solución, incluidos errores y casos límite. U
 
 ## Decisiones de implementación
 
-Cada decisión con su porqué. Incluye solo lo que aplique:
+Cada decisión con su porqué. Incluye solo lo que corresponda:
 
 - Módulos que se crean o modifican y sus interfaces
 - Arquitectura y dependencias
@@ -53,7 +53,7 @@ Cada decisión con su porqué. Incluye solo lo que aplique:
 - Seguridad y permisos
 - Interacciones específicas
 
-Marca con «(propuesta)» las que has añadido tú y el usuario ha aprobado en el paso 4. NO incluyas rutas de archivos ni código de implementación, porque quedan obsoletos enseguida. Sí puedes describir la forma de los datos y los contratos. Excepción: si un prototipo produjo un fragmento que fija una decisión con más precisión que el texto (una máquina de estados, un esquema, la forma de un tipo), inclúyelo recortado a lo esencial e indica que viene de un prototipo.
+Marca con «(propuesta)» las que has añadido tú y el usuario ha aprobado en el paso 4. NO incluyas rutas de archivos ni código de implementación, porque quedan obsoletos enseguida. Sí puedes describir la forma de los datos y los contratos. Excepción: si un prototipo produjo un fragmento que fija una decisión con más precisión que el texto, inclúyelo recortado a lo esencial e indica que viene de un prototipo. Puede ser una máquina de estados, un esquema o la forma de un tipo.
 
 ## Decisiones de tests
 
