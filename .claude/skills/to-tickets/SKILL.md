@@ -49,6 +49,8 @@ Indica los requisitos que hayas dejado fuera y por qué. Después pregunta al us
 
 ## Formato de ticket
 
+Los tickets `done` se guardan en `.tickets/done/`, los `closed` en `.tickets/closed/` y los demás en `.tickets/todo/`. Al cambiar el estado, mueve el archivo a su carpeta.
+
 Estados:
 - `ready-for-agent`: definido por completo; puede empezarse cuando sus bloqueantes estén en `done`
 - `needs-human`: requiere una decisión o acción del usuario

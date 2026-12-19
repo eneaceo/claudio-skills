@@ -10,7 +10,7 @@ Implementa un solo ticket por sesión. Si recibes varios, recomienda `/auto-impl
 
 ## Proceso
 
-1. Busca el ticket en `.tickets/` y sus subcarpetas, y lee también su especificación, si la tiene. Indica su título antes de empezar. Si la referencia es ambigua, pregunta.
+1. Busca el ticket en `.tickets/todo/` y sus subcarpetas, y lee también su especificación, si la tiene. Indica su título antes de empezar. Si la referencia es ambigua, pregunta.
 
 2. Comprueba que el ticket está en `ready-for-agent`, que sus bloqueantes están en `done` y que el código de estos ya está en la rama base. Si algo no se cumple, explícalo y detente. Excepción: si el código de un bloqueante está en la rama base pero su ticket no consta como `done`, es probable que solo falte marcarlo. Dilo y pregunta si lo das por hecho.
 

@@ -64,7 +64,7 @@ Reúne los archivos que documenten cómo escribir el código, como `CLAUDE.md`, 
 
 Lánzalos a la vez y espera todos los informes. Incluye en cada prompt los comandos de cambios, archivos sin seguimiento y commits, más estas instrucciones comunes:
 
-> Haz la revisión tú mismo. No invoques la skill `code-review` ni lances otros subagentes. No modifiques nada. Informa solo de problemas introducidos por estos cambios y compruébalos en el código antes de incluirlos. En cada hallazgo indica archivo y línea, qué ocurre, por qué importa y su gravedad. La gravedad es alta si no debe fusionarse así, media si conviene corregirlo y baja si es una mejora opcional. Omite lo que ya comprueben las herramientas. Si no hay hallazgos, dilo.
+> Haz la revisión tú mismo. No invoques la skill `review` ni lances otros subagentes. No modifiques nada. Informa solo de problemas introducidos por estos cambios y compruébalos en el código antes de incluirlos. En cada hallazgo indica archivo y línea, qué ocurre, por qué importa y su gravedad. La gravedad es alta si no debe fusionarse así, media si conviene corregirlo y baja si es una mejora opcional. Omite lo que ya comprueben las herramientas. Si no hay hallazgos, dilo.
 
 Añade a cada uno:
 

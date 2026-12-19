@@ -9,7 +9,7 @@ Tecnologías: $ARGUMENTS
 
 Genera dos archivos para el proyecto:
 
-- `CODING_STANDARDS.md`: reglas sobre cómo debe ser el código. Las usa `code-review` en el eje de Estándares.
+- `CODING_STANDARDS.md`: reglas sobre cómo debe ser el código. Las usa `review` en el eje de Estándares.
 - `CLAUDE.md`: instrucciones breves para el agente, como comandos, estructura y advertencias.
 
 ## Proceso
@@ -26,7 +26,7 @@ Genera dos archivos para el proyecto:
 
 6. Presenta un resumen con las reglas agrupadas por sección, las que contradicen el código actual, los comandos que faltan o fallan y las decisiones que has tomado sin datos. Haz como mucho tres preguntas, solo sobre lo que no puedas deducir. Ajusta hasta que el usuario lo apruebe.
 
-7. Escribe los dos archivos en la raíz del repositorio, o aplica los cambios aprobados si ya existían. Sugiere el siguiente paso: `/code-review` sobre la rama actual para comprobar que las reglas detectan problemas reales.
+7. Escribe los dos archivos en la raíz del repositorio, o aplica los cambios aprobados si ya existían. Sugiere el siguiente paso: `/review` sobre la rama actual para comprobar que las reglas detectan problemas reales.
 
 ## Reglas para CODING_STANDARDS.md
 
@@ -34,7 +34,7 @@ Genera dos archivos para el proyecto:
 - Formula cada regla como lo que hay que hacer. Usa «Prohibido» solo cuando no exista una alternativa que nombrar.
 - Las reglas que no son obvias llevan su porqué en la misma línea.
 - No repitas lo que ya comprueban el linter, el formateador o el compilador con la configuración actual.
-- No repitas los smells de la base de `code-review`, como nombre misterioso, código duplicado o envidia de funcionalidad. El eje de Estándares ya los aplica siempre.
+- No repitas los smells de la base de `review`, como nombre misterioso, código duplicado o envidia de funcionalidad. El eje de Estándares ya los aplica siempre.
 - Incluye reglas propias de cada tecnología, no solo genéricas. Una buena regla nombra el mecanismo concreto: «Toda colección nueva de Firestore tiene reglas de seguridad y tests en el emulador».
 - Añade un ejemplo «Mal / Bien» solo donde la regla sea fácil de malinterpretar, y como mucho uno por sección.
 - Escribe entre 25 y 50 reglas. Si salen más, quédate con las que evitan los errores más caros.

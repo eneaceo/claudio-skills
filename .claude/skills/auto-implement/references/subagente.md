@@ -33,10 +33,10 @@ No crees tickets para mejoras de estilo, pequeñas duplicaciones ni pruebas manu
 
 Para cada ticket nuevo:
 
-1. Comprueba en `.tickets/`, incluidas `done/` y `closed/`, que no exista ya uno igual. Si uno abierto trata lo mismo, añade ahí lo que falte.
+1. Comprueba en `.tickets/todo/`, `.tickets/done/` y `.tickets/closed/` que no exista ya uno igual. Si uno abierto trata lo mismo, añade ahí lo que falte.
 2. Usa el formato de la sección «Formato de ticket» de `.claude/skills/to-tickets/SKILL.md` y añade la línea `- Origen: ticket <NN> (auto-implement)` tras «Especificación».
 3. Ponlo en `ready-for-agent` si está definido por completo y en `needs-human` si no.
-4. Guárdalo en `.tickets/<NN>-<slug>.md`, con el número más alto de todas las carpetas de `.tickets/` más uno. No lo implementes.
+4. Guárdalo en `.tickets/todo/<funcionalidad>/<NN>-<slug>.md`, en la carpeta de la funcionalidad del ticket de origen, con el número más alto de todas las carpetas de `.tickets/` más uno. No lo implementes.
 
 ## Informe
 

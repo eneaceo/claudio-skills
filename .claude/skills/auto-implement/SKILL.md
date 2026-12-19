@@ -11,7 +11,7 @@ Eres el coordinador. No implementas código. Preparas el trabajo, resuelves toda
 
 ## 1. Preparación
 
-1. Busca cada referencia de la lista en `.tickets/` y sus subcarpetas, sin entrar en `done/` ni `closed/`. Si una referencia es ambigua o no existe, o la lista está vacía, pregunta.
+1. Busca cada referencia de la lista en `.tickets/todo/` y sus subcarpetas. Si una referencia es ambigua o no existe, o la lista está vacía, pregunta.
 
 2. Comprueba el consumo con `node .claude/skills/auto-implement/scripts/consumo.mjs 85 20`. El primer número es el umbral. El segundo es la reserva, que son los puntos del límite de 5 h que puede gastar el siguiente ticket. Lo habitual es entre 12 y 27.
    - Salida 0: sigue.
