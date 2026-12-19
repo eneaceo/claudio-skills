@@ -6,6 +6,9 @@
 # Configuración local de Claude Code
 .claude/settings.local.json
 
+# Consumo de la sesión, lo genera la barra de estado de auto-implement
+.claude/consumo.json
+
 # Sistema operativo
 Thumbs.db
 Desktop.ini

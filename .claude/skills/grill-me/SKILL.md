@@ -33,7 +33,7 @@ Si una respuesta es vaga, contradice otra decisión o un hecho, o tiene un riesg
 
 ## Hechos
 
-Averigua tú los hechos sobre el entorno (código, archivos, herramientas). Al usuario le corresponden las decisiones. Haz directamente las consultas rápidas y usa un subagente con contexto nuevo para las búsquedas amplias. Espera sus resultados antes de formular la ronda, porque lo que encuentre puede cambiar las preguntas. Pregunta solo lo que dependa de hechos ya comprobados.
+Averigua tú los hechos sobre el entorno, como el código, los archivos y las herramientas. Al usuario le corresponden las decisiones. Haz directamente las consultas rápidas y usa un subagente con contexto nuevo para las búsquedas amplias. Espera sus resultados antes de formular la ronda, porque lo que encuentre puede cambiar las preguntas. Pregunta solo lo que dependa de hechos ya comprobados.
 
 ## Cambios de decisión
 
@@ -85,14 +85,14 @@ El árbol final.
 ### Borrado de datos
 - Decisión: se oculta y se puede recuperar durante un plazo
 - Porqué: con varios usuarios por cuenta, es fácil borrar por error algo de otro
-- Descartado: borrado inmediato (irreversible), archivo permanente (acumula datos)
+- Descartado: borrado inmediato, porque es irreversible, y archivo permanente, porque acumula datos
 - Riesgos aceptados: ninguno
 
 ## Hechos comprobados
 Cada hecho con su fuente.
 
 ## Supuestos
-Detalles menores, indicando si el usuario los confirmó.
+Detalles menores. Indica si el usuario los confirmó.
 
 ## Pendiente
 Decisiones provisionales, abiertas o bloqueadas.

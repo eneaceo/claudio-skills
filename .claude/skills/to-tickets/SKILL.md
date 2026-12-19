@@ -8,7 +8,7 @@ disable-model-invocation: true
 Fuente: $ARGUMENTS
 
 Transforma la especificación indicada o, si no hay ninguna, la conversación actual, en tickets de tipo tracer bullet.
-Cada ticket lo implementará un agente que no ha visto esta conversación: todo lo que necesite debe estar en el ticket o enlazado desde él.
+Cada ticket lo implementará un agente que no ha visto esta conversación. Todo lo que necesite debe estar en el ticket o enlazado desde él.
 
 ## Proceso
 
@@ -26,14 +26,14 @@ Cada ticket lo implementará un agente que no ha visto esta conversación: todo 
 
 ## Reglas de división
 
-- Cada slice es un camino estrecho pero COMPLETO a través de todas las capas que necesita (esquema, API, interfaz, tests). Es vertical, NO un corte de una sola capa.
-- Cada slice se puede demostrar o verificar por sí sola.
-- Cada slice cabe en una ventana de contexto nueva. Divídela si reúne varios comportamientos demostrables por separado.
+- Cada ticket es un camino estrecho pero COMPLETO a través de todas las capas que necesita, como esquema, API, interfaz y tests. Es vertical, NO un corte de una sola capa.
+- Cada ticket se puede demostrar o verificar por sí solo.
+- Cada ticket cabe en una ventana de contexto nueva. Divídelo si reúne varios comportamientos demostrables por separado.
 - Un ticket bloquea a otro solo si de verdad impide empezarlo.
 - Excepción: un refactor previo no tiene que ser vertical. Va primero, no cambia el comportamiento y deja los tests en verde.
-- Excepción: un refactor amplio (renombrar una columna, cambiar el tipo de un símbolo compartido) que rompe muchos usos a la vez se divide en expandir y contraer:
+- Excepción: divide en expandir y contraer un refactor amplio que rompa muchos usos a la vez, como renombrar una columna o cambiar el tipo de un símbolo compartido:
   1. Expandir: añade la forma nueva junto a la antigua, sin romper nada.
-  2. Migrar: mueve los usos en lotes (por paquete o por directorio), un ticket por lote, cada uno bloqueado por el de expandir. Los tests siguen en verde porque la forma antigua existe.
+  2. Migrar: mueve los usos en lotes por paquete o por directorio, con un ticket por lote. Cada uno queda bloqueado por el de expandir. Los tests siguen en verde porque la forma antigua existe.
   3. Contraer: elimina la forma antigua cuando nadie la use, en un ticket bloqueado por todos los lotes.
 - Describe comportamiento, no rutas de archivos ni código, porque quedan obsoletos enseguida. Se admite un fragmento de un prototipo si fija una decisión con más precisión que el texto.
 
@@ -49,11 +49,13 @@ Indica los requisitos que hayas dejado fuera y por qué. Después pregunta al us
 
 ## Formato de ticket
 
+Los tickets `done` se guardan en `.tickets/done/`, los `closed` en `.tickets/closed/` y los demás en `.tickets/todo/`. Al cambiar el estado, mueve el archivo a su carpeta.
+
 Estados:
 - `ready-for-agent`: definido por completo; puede empezarse cuando sus bloqueantes estén en `done`
 - `needs-human`: requiere una decisión o acción del usuario
 - `done`: todos los criterios cumplidos
-- `cerrado`: no se implementará porque se ha sustituido o descartado; el ticket explica por qué y enlaza lo que lo sustituye, si existe. Ningún ticket debe quedar bloqueado por uno cerrado.
+- `closed`: no se implementará porque se ha sustituido o descartado. El ticket explica por qué y enlaza lo que lo sustituye, si existe. Ningún ticket debe quedar bloqueado por uno cerrado.
 
 Ejemplo:
 
