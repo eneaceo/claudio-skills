@@ -40,7 +40,7 @@ Si es un ticket, evalúa solo lo que pide el ticket. La especificación sirve de
 
 ### 3. Identificar los estándares
 
-Reúne los archivos que documenten cómo escribir el código, como `CLAUDE.md`, `AGENTS.md`, `CODING_STANDARDS.md` o `CONTRIBUTING.md`. Añade siempre la base de smells, con dos reglas:
+Reúne los archivos que documenten cómo escribir el código, como `CLAUDE.md`, `AGENTS.md`, `CODING_STANDARDS.md` o `CONTRIBUTING.md`. Si existe `REVIEW.md`, dice qué es un fallo grave en este proyecto: inclúyelo en los tres ejes. Añade siempre la base de smells, con dos reglas:
 
 - Los estándares documentados tienen prioridad. Si uno aprueba algo que la base señalaría, omite ese smell.
 - Un smell es una posibilidad que depende del criterio, nunca una infracción clara. Escribe, por ejemplo, «posible Feature Envy».
@@ -62,19 +62,21 @@ Reúne los archivos que documenten cómo escribir el código, como `CLAUDE.md`, 
 
 ### 4. Lanzar los subagentes en paralelo
 
+Usa `sonnet` en Estándares y Especificación, que comparan el cambio con un texto, y `opus` en Corrección, donde hay que razonar sobre el código. Si quien te llama indica otros modelos o esfuerzo, tienen prioridad.
+
 Lánzalos a la vez y espera todos los informes. Incluye en cada prompt los comandos de cambios, archivos sin seguimiento y commits, más estas instrucciones comunes:
 
-> Haz la revisión tú mismo. No invoques la skill `review` ni lances otros subagentes. No modifiques nada. Informa solo de problemas introducidos por estos cambios y compruébalos en el código antes de incluirlos. En cada hallazgo indica archivo y línea, qué ocurre, por qué importa y su gravedad. La gravedad es alta si no debe fusionarse así, media si conviene corregirlo y baja si es una mejora opcional. Omite lo que ya comprueben las herramientas. Si no hay hallazgos, dilo.
+> Haz la revisión tú mismo. No invoques la skill `review` ni lances otros subagentes. No modifiques nada. Informa solo de problemas introducidos por estos cambios y compruébalos en el código antes de incluirlos. En cada hallazgo indica archivo y línea, qué ocurre, por qué importa y su gravedad. La gravedad es alta si no debe fusionarse así, media si conviene corregirlo y baja si es una mejora opcional. Si el problema forma parte de un patrón, di en qué otros sitios aparece. Omite lo que ya comprueben las herramientas. Incluye como mucho cinco hallazgos de gravedad baja, los más útiles. Si no hay hallazgos, dilo.
 
 Añade a cada uno:
 
 - Estándares: la lista de archivos de estándares y la base de smells íntegra. «Informa de las infracciones de estándares documentados, citando archivo y regla, y de los smells, citando el fragmento. Respeta las excepciones marcadas en el código con `excepción-estándar: <motivo>`. Los smells nunca tienen gravedad alta.»
 - Especificación: la ruta o el contenido del ticket o la especificación. «Informa de requisitos que falten o estén incompletos, comportamiento que no se haya pedido y requisitos mal implementados. Cita el requisito en cada hallazgo, salvo en lo no pedido.»
-- Corrección: «Busca errores de lógica, casos límite, errores sin gestionar, concurrencia, pérdida de datos, fallos de seguridad y comportamiento nuevo sin tests. Describe la entrada o el estado concreto que provoca cada fallo.»
+- Corrección: «Busca errores de lógica, casos límite, errores sin gestionar, concurrencia, pérdida de datos, fallos de seguridad y comportamiento nuevo sin tests. Comprueba también si el cambio elimina o debilita algún test que ya existía. Describe la entrada o el estado concreto que provoca cada fallo.»
 
-### 5. Comprobar los hallazgos graves
+### 5. Comprobar los hallazgos
 
-Un subagente puede equivocarse. Abre el archivo y la línea de cada hallazgo de gravedad alta y comprueba que el problema existe. Descarta los que no existan y corrige la cita o la gravedad de los que estén mal descritos. Indica en el informe cuántos has descartado.
+Un subagente puede equivocarse. Abre el archivo y la línea de cada hallazgo de gravedad alta o media y comprueba que el problema existe. Descarta los que no existan y corrige la cita o la gravedad de los que estén mal descritos. Indica en el informe cuántos has descartado.
 
 ### 6. Presentar los resultados
 

@@ -52,7 +52,7 @@ Nunca recortes la validación en los límites de confianza, la gestión de error
 Ponytail decide cuánto código se escribe. El proceso y el formato de salida los decide la skill que estés siguiendo.
 
 - El ticket, su especificación y `CODING_STANDARDS.md` cuentan como pedidos por el usuario. No recortes ningún criterio de aceptación.
-- En `implement` hay un test por comportamiento, en ciclos de rojo a verde. La regla de dejar un solo test pequeño no los sustituye. En ultra, plantea las objeciones en la tanda de preguntas del paso 4.
+- En `implement` los tests de aceptación se escriben antes que el código. La regla de dejar un solo test pequeño no los sustituye. En ultra, plantea las objeciones en la tanda de preguntas del paso 4.
 - En `auto-implement` el subagente no puede preguntar. Anota las objeciones en «Pendiente» e implementa el ticket como está escrito.
 - En `review` solo informas. No apliques los recortes que encuentres.
 - Si la skill fija el resumen o el informe final, pon ahí lo omitido y los atajos, en lugar de añadir las líneas de cierre.

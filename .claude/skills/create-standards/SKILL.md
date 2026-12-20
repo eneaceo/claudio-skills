@@ -10,7 +10,7 @@ Tecnologías: $ARGUMENTS
 Genera dos archivos para el proyecto:
 
 - `CODING_STANDARDS.md`: reglas sobre cómo debe ser el código. Las usa `review` en el eje de Estándares.
-- `CLAUDE.md`: instrucciones breves para el agente, como comandos, estructura y advertencias.
+- `CLAUDE.md`: lo que el agente necesita saber y no puede ver en el código, como los comandos y las advertencias.
 
 ## Proceso
 
@@ -42,11 +42,14 @@ Genera dos archivos para el proyecto:
 
 ## Reglas para CLAUDE.md
 
-- Ocupa menos de 40 líneas.
+- Ocupa menos de 40 líneas, porque se carga en todas las sesiones.
+- No describe el código, las carpetas ni las tecnologías. El agente ya los lee, y la descripción se queda antigua.
+- Cada regla lleva su porqué y está escrita como una frase normal, sin mayúsculas ni «IMPORTANTE», porque el énfasis hace que se aplique donde no toca.
+- No incluye «piensa bien» ni «sé exhaustivo». Eso se ajusta con el nivel de esfuerzo.
+- Una regla que no se puede romper no se queda en el texto. Propón en el resumen una regla `deny`, un hook o una comprobación de CI, y deja aquí una frase.
 - Incluye solo comandos que existen en el proyecto y que has ejecutado. Si falta alguno necesario, como comprobar tipos o ejecutar un archivo de tests o la batería completa, indícalo en el resumen en lugar de inventarlo.
 - Remite a `CODING_STANDARDS.md` en lugar de repetir sus reglas.
-- Incluye solo advertencias que el agente no pueda deducir del código: archivos generados, gestor de paquetes, servicios o emuladores que hay que arrancar.
-- Si existen `.decisiones/`, `.especificaciones/` o `.tickets/`, inclúyelas en Estructura.
+- Incluye solo advertencias que el agente no pueda deducir del código: archivos generados, gestor de paquetes, servicios o emuladores que hay que arrancar, datos reales que no se deben tocar.
 
 ## Formato de CODING_STANDARDS.md
 
@@ -76,18 +79,14 @@ Incluye solo las secciones que correspondan.
 ```markdown
 # <Nombre del proyecto>
 
-<Qué es, en una línea, y su stack.>
+<Qué es, en una línea.>
 
 ## Comandos
 
 - <Acción>: `<comando>`
 
-## Estructura
-
-- `<ruta>`: <qué contiene>
-
 ## Reglas
 
 - Sigue `CODING_STANDARDS.md`.
-- <Advertencias>
+- <Advertencia>, porque <motivo>.
 ```

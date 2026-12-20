@@ -33,7 +33,7 @@ Si una respuesta es vaga, contradice otra decisión o un hecho, o tiene un riesg
 
 ## Hechos
 
-Averigua tú los hechos sobre el entorno, como el código, los archivos y las herramientas. Al usuario le corresponden las decisiones. Haz directamente las consultas rápidas y usa un subagente con contexto nuevo para las búsquedas amplias. Espera sus resultados antes de formular la ronda, porque lo que encuentre puede cambiar las preguntas. Pregunta solo lo que dependa de hechos ya comprobados.
+Averigua tú los hechos sobre el entorno, como el código, los archivos y las herramientas. Al usuario le corresponden las decisiones. Haz directamente las consultas rápidas y usa un subagente `Explore` con el modelo `haiku` para las búsquedas amplias, porque encontrar archivos no necesita un modelo mayor. Espera sus resultados antes de formular la ronda, porque lo que encuentre puede cambiar las preguntas. Pregunta solo lo que dependa de hechos ya comprobados.
 
 ## Cambios de decisión
 

@@ -1,6 +1,41 @@
 {
   "statusLine": {
     "type": "command",
-    "command": "node .claude/skills/auto-implement/scripts/statusline.mjs"
+    "command": "node .claude/skills/auto-implement/scripts/statusline.mjs",
+    "refreshInterval": 10
+  },
+  "permissions": {
+    "ask": [
+      "Bash(gh pr merge *)",
+      "PowerShell(gh pr merge *)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f *)",
+      "Bash(git * --hard*)",
+      "Bash(git clean *)",
+      "Bash(git checkout -- *)",
+      "Bash(git stash drop *)",
+      "PowerShell(git push --force*)",
+      "PowerShell(git push -f *)",
+      "PowerShell(git * --hard*)",
+      "PowerShell(git clean *)",
+      "PowerShell(git checkout -- *)",
+      "PowerShell(git stash drop *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/antes-de-pr.mjs\"",
+            "timeout": 540
+          }
+        ]
+      }
+    ]
   }
 }

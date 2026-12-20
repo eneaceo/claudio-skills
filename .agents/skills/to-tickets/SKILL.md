@@ -22,8 +22,8 @@ Cada ticket lo implementará un agente que no ha visto esta conversación. Todo 
 
 ## Reglas de división
 
-- Cada ticket es un camino estrecho pero COMPLETO a través de todas las capas que necesita, como esquema, API, interfaz y tests. Es vertical, NO un corte de una sola capa.
-- Cada ticket se puede demostrar o verificar por sí solo.
+- Cada ticket es un camino estrecho pero completo a través de todas las capas que necesita, como esquema, API, interfaz y tests. Es vertical, no un corte de una sola capa, porque así se puede probar de principio a fin.
+- Cada ticket se puede demostrar o verificar por sí solo. Sus criterios se comprueban desde fuera, porque de ellos salen los tests de aceptación, e incluyen lo que podría parecer terminado y estar mal.
 - Cada ticket cabe en una ventana de contexto nueva. Divídelo si reúne varios comportamientos demostrables por separado.
 - Un ticket bloquea a otro solo si de verdad impide empezarlo.
 - Excepción: un refactor previo no tiene que ser vertical. Va primero, no cambia el comportamiento y deja los tests en verde.

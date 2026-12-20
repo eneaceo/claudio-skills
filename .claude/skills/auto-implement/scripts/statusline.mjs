@@ -1,7 +1,7 @@
 // Barra de estado de Claude Code. Muestra el consumo y lo guarda en
 // .claude/consumo.json del proyecto abierto, esté donde esté este script,
 // para que /auto-implement pueda consultarlo.
-import { writeFileSync } from 'node:fs'
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 let entrada = ''
@@ -39,8 +39,30 @@ const consumo = {
   reinicioCincoHoras: datos.rate_limits?.five_hour?.resets_at ?? null,
 }
 
+let anterior = {}
 try {
-  writeFileSync(destino, JSON.stringify(consumo, null, 2))
+  anterior = JSON.parse(readFileSync(destino, 'utf8'))
+} catch {
+  // Primera vez.
+}
+
+// Dentro de una ventana el consumo solo sube: un valor menor de otra sesión es de una que está parada.
+const atrasado =
+  anterior.sesion !== consumo.sesion &&
+  anterior.reinicioCincoHoras === consumo.reinicioCincoHoras &&
+  anterior.cincoHoras > consumo.cincoHoras
+
+try {
+  if (!atrasado) writeFileSync(destino, JSON.stringify(consumo, null, 2))
+  // Historial para que seguir.mjs calcule lo que gasta cada agente.
+  const cambia = anterior.sesion !== consumo.sesion || anterior.cincoHoras !== consumo.cincoHoras
+  if (cambia && typeof consumo.cincoHoras === 'number') {
+    const { actualizado, sesion, cincoHoras, reinicioCincoHoras } = consumo
+    appendFileSync(
+      join(proyecto, '.claude', 'consumo-historial.jsonl'),
+      `${JSON.stringify({ actualizado, sesion, cincoHoras, reinicioCincoHoras })}\n`,
+    )
+  }
 } catch {
   // La barra de estado no debe fallar por no poder escribir.
 }

@@ -35,6 +35,7 @@ Imagina al usuario usando lo que pide cada ticket. Casi todas las dudas que apar
 - Qué pasa con los datos vacíos o antiguos.
 - Qué pasa sin conexión o si falla.
 - Límites, orden y valores por defecto.
+- Qué podría parecer terminado y estar mal. Añádelo a los criterios de aceptación del ticket, porque de ellos salen los tests.
 
 Junta las preguntas de todos los tickets en una sola tanda y espera sus respuestas. Incluye en cada pregunta el ticket al que afecta y una respuesta recomendada. Agrupa en una sola pregunta los detalles pequeños de un mismo ticket, por ejemplo «¿Te valen estos valores por defecto?». No preguntes lo que nadie notaría al usar la app.
 

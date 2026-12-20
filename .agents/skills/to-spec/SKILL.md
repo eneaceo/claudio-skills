@@ -49,7 +49,7 @@ Cada decisión con su porqué. Incluye solo lo que corresponda:
 - Seguridad y permisos
 - Interacciones específicas
 
-Marca con «(propuesta)» las que has añadido tú y el usuario ha aprobado en el paso 4. NO incluyas rutas de archivos ni código de implementación, porque quedan obsoletos enseguida. Sí puedes describir la forma de los datos y los contratos. Excepción: si un prototipo produjo un fragmento que fija una decisión con más precisión que el texto, inclúyelo recortado a lo esencial e indica que viene de un prototipo. Puede ser una máquina de estados, un esquema o la forma de un tipo.
+Marca con «(propuesta)» las que has añadido tú y el usuario ha aprobado en el paso 4. No incluyas rutas de archivos ni código de implementación, porque quedan obsoletos enseguida. Sí puedes describir la forma de los datos y los contratos. Excepción: si un prototipo produjo un fragmento que fija una decisión con más precisión que el texto, inclúyelo recortado a lo esencial e indica que viene de un prototipo. Puede ser una máquina de estados, un esquema o la forma de un tipo.
 
 ## Decisiones de tests
 
