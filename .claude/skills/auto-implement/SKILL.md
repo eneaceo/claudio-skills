@@ -15,8 +15,8 @@ Eres el coordinador. No implementas código. Preparas el trabajo, resuelves toda
 
 2. Comprueba el consumo con `node .claude/skills/auto-implement/scripts/consumo.mjs 85 20`. El primer número es el umbral. El segundo es la reserva, que son los puntos del límite de 5 h que puede gastar el siguiente ticket. Lo habitual es entre 12 y 27.
    - Salida 0: sigue.
-   - Salida 1: no hay margen para un ticket. Explícalo, di cuándo se reinicia el límite y detente. Si un subagente agota el límite a medias, deja una rama incompleta.
-   - Salida 2: no hay datos. Explica que la barra de estado de `.claude/settings.json` es la que los guarda y pregunta si sigue sin control de consumo.
+   - Salida 1: no hay margen para un ticket. Explícalo, indica el reinicio si se conoce y detente. Si un subagente agota el límite a medias, deja una rama incompleta.
+   - Salida 2: faltan datos fiables. Explica que la barra de estado de `.claude/settings.json` es la que los guarda y pregunta si sigue sin control de consumo.
 
 3. Ordena los tickets para que los bloqueantes vayan primero. Excluye, explicando por qué, los que no estén en `ready-for-agent`, salvo los `needs-human` que puedas desbloquear en las aclaraciones, y los que tengan un bloqueante que no esté en `done` ni antes en la lista.
 
@@ -69,7 +69,7 @@ Para cada ticket, en orden:
 
 5. Si el ticket no ha quedado en `done`, salta los tickets de la lista que dependan de él.
 
-6. Si quedan tickets, comprueba el consumo con `node .claude/skills/auto-implement/scripts/consumo.mjs 85 <reserva>`. La reserva es lo que más haya subido el límite de 5 h con un ticket de esta ejecución. Ignora la medida si el límite se ha reiniciado entre medias. Si la salida es 1, detente y no empieces el siguiente ticket.
+6. Si quedan tickets, comprueba el consumo con `node .claude/skills/auto-implement/scripts/consumo.mjs 85 <reserva>`. La reserva es lo que más haya subido el límite de 5 h con un ticket de esta ejecución. Ignora la medida si el límite se ha reiniciado entre medias. Si aún no hay una subida válida, usa 20. Aplica las mismas reglas de salida que en la preparación. Con salida 2, continúa solo si el usuario ya aceptó seguir sin control de consumo o lo autoriza ahora.
 
 ## 4. Informe final
 

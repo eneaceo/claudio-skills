@@ -8,7 +8,8 @@ import { resolve } from 'node:path'
 const origen = resolve('.claude/consumo.json')
 const umbral = Number(process.argv[2] ?? 85)
 const reserva = Number(process.argv[3] ?? 0)
-if (Number.isNaN(umbral) || Number.isNaN(reserva)) {
+const porcentaje = valor => Number.isFinite(valor) && valor >= 0 && valor <= 100
+if (!porcentaje(umbral) || !porcentaje(reserva) || process.argv.slice(2).some(arg => !arg.trim())) {
   console.log('Uso: node consumo.mjs [umbral] [reserva], los dos en puntos de 0 a 100.')
   process.exit(2)
 }
@@ -21,18 +22,26 @@ try {
   process.exit(2)
 }
 
+if (!consumo || typeof consumo.actualizado !== 'string') {
+  console.log('Sin fecha de consumo.')
+  process.exit(2)
+}
+
 const medidas = [
   ['contexto', consumo.contexto],
   ['límite de 5 h', consumo.cincoHoras],
   ['límite de 7 días', consumo.sieteDias],
-].filter(([, valor]) => typeof valor === 'number')
+].filter(([, valor]) => porcentaje(valor))
 
-const antiguedad = Math.round((Date.now() - Date.parse(consumo.actualizado)) / 1000)
+const antiguedad = Math.ceil((Date.now() - Date.parse(consumo.actualizado)) / 1000)
 const texto = medidas.map(([nombre, valor]) => `${nombre} ${Math.round(valor)}%`).join(' · ')
 console.log(`${texto || 'sin medidas'} (actualizado hace ${antiguedad} s; umbral ${umbral}%)`)
 
 if (medidas.length === 0) process.exit(2)
-if (antiguedad > 15 * 60) console.log('Aviso: los datos tienen más de 15 minutos.')
+if (!Number.isFinite(antiguedad) || antiguedad < 0 || antiguedad > 15 * 60) {
+  console.log('Fecha inválida o datos de consumo caducados.')
+  process.exit(2)
+}
 
 const superadas = medidas.filter(([, valor]) => valor >= umbral)
 if (superadas.length > 0) {
@@ -52,4 +61,9 @@ if (superadas.length > 0 || sinMargen) {
     console.log(`El límite de 5 h se reinicia: ${hora}.`)
   }
   process.exit(1)
+}
+
+if (reserva > 0 && !porcentaje(consumo.cincoHoras)) {
+  console.log('Falta el consumo de 5 h para comprobar la reserva.')
+  process.exit(2)
 }

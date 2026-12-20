@@ -10,7 +10,7 @@ Están basadas en [mattpocock/skills](https://github.com/mattpocock/skills), ada
 /grill-me    →  .decisiones/
 /to-spec     →  .especificaciones/
 /to-tickets  →  .tickets/todo/
-/implement   →  rama con commits, revisada con review
+/implement   →  rama revisada con review y PR
 ```
 
 Cada paso guarda su resultado en una carpeta del proyecto, y el siguiente lo lee. Al terminar, cada skill sugiere el paso siguiente con la ruta del archivo que ha creado.
@@ -26,7 +26,7 @@ Si tienes varios tickets, `/auto-implement 12-15` los implementa uno tras otro y
 | [`grill-me`](.claude/skills/grill-me/SKILL.md) | Te pregunta por rondas, con una respuesta recomendada en cada pregunta, hasta acordar todas las decisiones. Averigua por su cuenta los hechos del código. | `.decisiones/NN-slug.md` |
 | [`to-spec`](.claude/skills/to-spec/SKILL.md) | Convierte las decisiones o la conversación en una especificación: historias de usuario, decisiones de implementación y puntos de test. | `.especificaciones/NN-slug.md` |
 | [`to-tickets`](.claude/skills/to-tickets/SKILL.md) | Divide la especificación en tickets verticales de tipo tracer bullet. Cada ticket tiene sus bloqueantes y sus criterios de aceptación. | `.tickets/todo/<funcionalidad>/NN-slug.md` |
-| [`implement`](.claude/skills/implement/SKILL.md) | Implementa un ticket en una rama nueva con ciclos de rojo a verde, pasa `review` y mueve el ticket terminado a `.tickets/done/`. | Rama con commits |
+| [`implement`](.claude/skills/implement/SKILL.md) | Implementa un ticket en una rama nueva con ciclos de rojo a verde, pasa `review` y mueve el ticket terminado a `.tickets/done/`. | Rama con commits y PR al invocar `/implement` |
 | [`auto-implement`](.claude/skills/auto-implement/SKILL.md) | Implementa varios tickets seguidos, cada uno en un subagente con contexto nuevo. Pregunta las dudas al principio y se detiene antes de agotar el límite de consumo. | Una PR por ticket, en pila |
 | [`review`](.claude/skills/review/SKILL.md) | Revisa los cambios desde un commit o rama en tres ejes independientes: estándares, especificación y corrección. Cada eje se revisa en su propio subagente. | Informe por eje |
 | [`create-standards`](.claude/skills/create-standards/SKILL.md) | Genera `CODING_STANDARDS.md` y `CLAUDE.md` a partir del código y las tecnologías del proyecto. `review` usa esas reglas en el eje de estándares. | `CODING_STANDARDS.md`, `CLAUDE.md` |
