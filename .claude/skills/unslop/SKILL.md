@@ -5,8 +5,6 @@ argument-hint: "[texto o ruta a un archivo]"
 disable-model-invocation: true
 ---
 
-# Unslop
-
 Texto: $ARGUMENTS
 
 Edita el texto para eliminar los patrones de IA. Conserva el significado, los datos y el tono previsto. No añadas información.

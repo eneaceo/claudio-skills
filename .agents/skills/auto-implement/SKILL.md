@@ -21,10 +21,10 @@ Recibe números, rangos como 12-15 o rutas. Eres el coordinador. Preparas el tra
 
 Los subagentes no pueden preguntar, así que todo lo que necesiten debe quedar escrito en el ticket antes de empezar.
 
-Lee cada ticket, su especificación y sus decisiones, y el código justo para detectar:
+Lee cada ticket y, una sola vez, su especificación. Abre `.decisiones/` o el código solo para resolver una duda concreta que no aclaren. Detecta:
 
 - Decisiones que cambian el resultado y no están en el ticket ni en la especificación.
-- Contradicciones entre el ticket y el código actual.
+- Contradicciones entre el ticket y la especificación, otro ticket de la lista o el código que hayas tenido que abrir.
 - Puntos de test, si la especificación no los fija. Propón los más altos posibles.
 - Lo que deja un ticket en `needs-human`.
 
@@ -53,6 +53,8 @@ Para cada ticket, en orden:
 
    > Trabaja en `<ruta absoluta del repositorio>`. Lee `<directorio de esta skill>/references/subagente.md` y síguelo para implementar el ticket `<ruta del ticket>` sobre la rama base `<rama base>`.
 
+   Añade «Es el único ticket» si la lista solo tiene uno.
+
 2. Espera a que termine del todo antes de seguir. Nunca hay dos a la vez. Si entrega el informe pero avisa de que le queda trabajo en segundo plano, espera la notificación que lo da por completado.
 
    Si se corta sin informe, por el límite de consumo o por un error, mira su rama, el estado del ticket y si hay PR, y comprueba el consumo antes de reanudarlo. Si el árbol está sucio, detente e informa. Con el árbol limpio y margen disponible, reanuda el trabajo desde la rama verificada.
@@ -65,18 +67,24 @@ Para cada ticket, en orden:
 
 6. Antes del siguiente ticket repite el control de consumo de la preparación, respetando la decisión previa si sigue sin haber métricas. Si observaste un gasto superior a 20 puntos en un ticket, reserva ese máximo en la ventana de 5 h. Descarta mediciones que crucen un reinicio.
 
+### Estándares de la pila
+
+Al acabar la lista o detenerte, revisa los estándares una sola vez si había más de un ticket, alguno ha quedado en `done` y hay margen de consumo. Si no hay margen, dilo en el informe final. Lanza un subagente nuevo, o hazlo tú si no puedes delegar. Indica en el prompt si se autorizó publicar:
+
+> Trabaja en `<ruta absoluta del repositorio>`, en la rama `<última rama en done>`. Aplica la skill `review` solo en el eje de Estándares, sin lanzar subagentes, desde `<base inicial>`. Busca también duplicaciones entre tickets. Si hay hallazgos de gravedad alta o media, crea la rama `estandares-<primer NN>-<último NN>`, corrígelos en commits pequeños sin cambiar el comportamiento ni los tests de aceptación, y pasa los tipos, el lint y los tests. Publica la PR hacia la última rama solo si hay autorización. Deja el árbol limpio. Responde con la rama, la PR, la última línea de cada comprobación y los hallazgos de gravedad baja, una línea cada uno.
+
 ## 4. Informe final
 
 Al terminar la lista o al detenerte, vuelve a la rama inicial con `git switch` si el árbol está limpio y muestra:
 
-- Una tabla con cada ticket: resultado, PR y criterios sin cumplir.
-- Antes de fusionar: el orden de las PR, lo que hay que probar a mano y lo que cambia al desplegar.
+- Una tabla con cada ticket: resultado, PR y criterios sin cumplir. Añade la rama o la PR de estándares, si la hay.
+- Antes de fusionar: el orden de las PR y un aviso de que cada una trae lo que hay que probar a mano y lo que cambia al desplegar. Copia esas listas solo para las ramas sin PR.
 - Los tickets creados, separando `needs-human` de `ready-for-agent`.
 - Una lista numerada con los supuestos y otra, que continúa la numeración, con lo pendiente sin ticket. Una línea por punto, con su ticket de origen. Di al usuario que puede responder con los números que quiera cambiar o convertir en ticket, y que el resto se da por bueno.
 - Si te has detenido, el motivo con los datos disponibles y los tickets que faltan. Sugiere `$auto-implement <tickets restantes>` en una sesión nueva, e indica si hay que fusionar antes la pila.
 
 ## Reglas
 
-- Cuando delegues, solo el subagente del ticket modifica el código.
+- Cuando delegues, solo modifican el código el subagente del ticket y el de estándares.
 - No hagas merge de ninguna PR ni despliegues.
 - No modifiques tickets ajenos a la lista, salvo para crear los nuevos o completar uno que ya trate lo mismo.

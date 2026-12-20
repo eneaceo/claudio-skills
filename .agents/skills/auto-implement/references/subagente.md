@@ -10,10 +10,9 @@ Usa el ticket y la rama base del plan. Resuelve las rutas de las skills desde el
 - Paso 2: los bloqueantes ya están comprobados y su código está en la rama base.
 - Paso 3: crea la rama con `git switch -c <nombre del ticket> <rama base>`. Si el árbol no está limpio, no toques nada, informa de ello y termina. Si la rama existe, verifica que corresponde a un intento anterior del mismo ticket y contiene la base. Si no puedes comprobarlo, informa del bloqueo sin modificarla.
 - Paso 4: no pidas confirmación de los puntos de test ni de los tests. Usa los del ticket o la especificación y, si no hay, los más altos posibles.
-- Paso 6: si no puedes lanzar subagentes, revisa tú mismo los tres ejes que describe `review`, uno tras otro.
+- Paso 6: pide a `review` solo los ejes de Especificación y Corrección. Los estándares se revisan una vez, al final de la pila. Añade ese eje solo si te han dicho que es el único ticket. Si no puedes lanzar subagentes, revisa tú mismo los ejes, uno tras otro.
 - Paso 8: solo publica si el coordinador comunica autorización del usuario. Si se autorizó, crea la PR hacia la rama base con `gh` si está disponible. Si no puedes publicar, indica el motivo y conserva los commits locales. Deja el árbol limpio.
 - Paso 9: sustituye el resumen y la oferta de tickets por lo que dicen las secciones siguientes.
-- Paso 7: si el sandbox no deja abrir la app, por ejemplo Electron en Windows, no montes un sustituto. Pon «sin mirar» en el informe y la abrirá el revisor.
 - No hagas merge ni despliegues, como `npm run deploy` o `firebase deploy`.
 - Antes de entregar el informe, termina o detén todo lo que tengas en segundo plano. El siguiente ticket usa la misma carpeta de trabajo, y un proceso tuyo todavía activo puede cambiarle los archivos.
 
@@ -41,7 +40,7 @@ Para cada ticket nuevo:
 
 ## Informe
 
-Termina con este informe y nada más:
+Termina con este informe y nada más. Si has creado la PR, omite «Probar a mano» y «Al desplegar», porque ya están en ella:
 
 ```
 Ticket: <NN>-<slug>
@@ -51,8 +50,8 @@ Criterios sin cumplir: <lista o «ninguno»>
 Supuestos: <lista o «ninguno»>
 Tickets creados: <número, estado y una línea, o «ninguno»>
 Pendiente: <hallazgos sin corregir y sin ticket, una línea cada uno, o «nada»>
-Probar a mano: <qué y dónde, o «nada»>
+Probar a mano: <pasos y resultado esperado, o «nada»>
 Al desplegar: <reglas, índices, variables o migraciones que cambian, o «nada»>
 Tests de aceptación: <commit que los añade, y qué se cambió en ellos después y por qué, o «sin cambios»>
-Comprobaciones: <tipos, lint, tests y app abierta: la última línea de la salida de cada una, o «sin mirar»>
+Comprobaciones: <tipos, lint y tests: la última línea de la salida de cada una>
 ```

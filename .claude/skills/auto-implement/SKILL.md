@@ -14,7 +14,7 @@ Eres el coordinador. No implementas código. Preparas el trabajo, resuelves toda
 3. Si hay fallos, la misma sesión de Codex, que los corrige porque conserva el contexto.
 4. El mismo revisor, que repasa las correcciones y publica la PR.
 
-Así, toda PR que ve el usuario ya está revisada, y el siguiente ticket parte de código corregido.
+Así, toda PR que ve el usuario ya está revisada, y el siguiente ticket parte de código corregido. Los estándares se revisan una sola vez, al final, sobre la pila completa.
 
 Mantén tu contexto pequeño. Lee solo lo necesario para detectar dudas y guarda de Codex y de cada subagente únicamente su informe final.
 
@@ -25,7 +25,7 @@ Mantén tu contexto pequeño. Lee solo lo necesario para detectar dudas y guarda
 | Coordinador | El modelo de la sesión. Solo lo cambia el usuario, con `/model`. Basta `opus` en `medium`. |
 | Codex | El modelo de `~/.codex/config.toml`, con razonamiento `medium`. Usa `high` en los tickets difíciles. |
 | Revisor | `opus` con esfuerzo `medium`, porque decide qué se publica. Usa `high` en los tickets difíciles. |
-| Ejes de `review` | Estándares y Especificación, `sonnet`. Corrección, `opus`. |
+| Estándares de la pila | `sonnet` con esfuerzo `medium`. |
 
 Un ticket es difícil si cambia la forma de los datos guardados, afecta a la seguridad o a la concurrencia, o toca muchos módulos a la vez. Si un resultado se queda corto, sube primero el esfuerzo y solo después el modelo.
 
@@ -52,10 +52,10 @@ Si el usuario indica otros modelos junto a los tickets, por ejemplo «12-15, rev
 
 Ni Codex ni el revisor pueden preguntar, así que todo lo que necesiten debe quedar escrito en el ticket antes de empezar.
 
-Lee cada ticket, su especificación y sus decisiones, y el código justo para detectar:
+Lee cada ticket y, una sola vez, su especificación. Abre `.decisiones/` o el código solo para resolver una duda concreta que no aclaren. Detecta:
 
 - Decisiones que cambian el resultado y no están en el ticket ni en la especificación.
-- Contradicciones entre el ticket y el código actual.
+- Contradicciones entre el ticket y la especificación, otro ticket de la lista o el código que hayas tenido que abrir.
 - Puntos de test, si la especificación no los fija. Propón los más altos posibles.
 - Lo que deja un ticket en `needs-human`.
 
@@ -72,7 +72,7 @@ Junta las preguntas de todos los tickets en una sola tanda con `AskUserQuestion`
 
 Escribe cada respuesta en su ticket, en «Contexto y decisiones», terminada en «(aclarado por el usuario el AAAA-MM-DD)». Pasa a `ready-for-agent` los `needs-human` que queden resueltos.
 
-Muestra el plan en una lista con el orden, la rama base de cada ticket, los modelos del revisor y de Codex, el razonamiento de Codex en cada ticket y los excluidos. Di que se puede seguir la ejecución en otra terminal con `npm run seguir`. Empieza sin esperar otra confirmación.
+Muestra el plan en una lista con el orden, la rama base de cada ticket, los modelos del revisor y de Codex, el razonamiento de Codex en cada ticket y los excluidos. Di que se puede seguir la ejecución en otra terminal con `node .claude/skills/auto-implement/scripts/seguir.mjs`. Empieza sin esperar otra confirmación.
 
 ## 3. Bucle de implementación
 
@@ -98,7 +98,7 @@ Para cada ticket, en orden:
 
    `--add-dir` es necesario porque el sandbox de Codex protege `.git` y, sin él, no puede crear ramas ni commits. La red hace falta para instalar dependencias. No uses `--dangerously-bypass-approvals-and-sandbox` ni `danger-full-access`. Si algo no funciona dentro del sandbox, informa al usuario.
 
-2. Espera la notificación de que ha terminado. No leas el registro mientras tanto. Después lee solo `<NN>-informe.txt`.
+2. Espera la notificación de que ha terminado. No leas el registro mientras tanto. Después lee solo las tres primeras líneas de `<NN>-informe.txt` con `head -3`, porque el resto lo lee el revisor. Léelo entero solo si el ticket no llega a la revisión.
 
    Si Codex falla o no deja informe, mira el final del registro, la rama y `git status`:
    - Si ha agotado su cuota, detente e informa.
@@ -112,6 +112,8 @@ Para cada ticket, en orden:
 
    > Trabaja en `<ruta absoluta del repositorio>`. Lee `.claude/skills/auto-implement/references/revisor.md` y síguelo para revisar el ticket `<ruta actual del ticket>`, implementado por Codex en la rama `<rama>` sobre la rama base `<rama base>`. El informe de Codex está en `<temporal>/<NN>-informe.txt`. Si hay algo que corregir, escríbelo en `<temporal>/<NN>-hallazgos.md`.
 
+   Añade «El ticket es difícil» si lo es, y «Es el único ticket» si la lista solo tiene uno.
+
    Si responde con el informe final, pasa al punto 5. Si responde `Revisión: con hallazgos`:
 
    1. Reanuda la sesión de Codex. Usa la orden del punto 1, con `-o "<temporal>/<NN>-correcciones.txt"` y un registro nuevo, cambia el `-` final por `resume <id> -` y pasa este mensaje:
@@ -124,7 +126,7 @@ Para cada ticket, en orden:
 
    Espera a que cada uno termine del todo antes de lanzar el siguiente. Nunca trabajan a la vez Codex y el revisor, ni hay dos tickets en marcha, porque comparten la carpeta de trabajo. Si el revisor avisa de que le queda trabajo en segundo plano, espera la notificación que lo da por completado. Si se corta sin informe, reanúdalo con `SendMessage`. Si no se puede, lanza otro con el mismo prompt y dile en qué pasada está.
 
-5. Comprueba que `git status` está limpio y que el estado del ticket, la rama y la PR coinciden con el informe del revisor. Si el árbol no está limpio, detente e informa. Un ticket solo cuenta como `done` si el revisor lo deja en `done` con `Revisión: superada` y el informe trae la salida de las comprobaciones. Si falta, pídesela.
+5. Comprueba que `git status` está limpio y que el estado del ticket, la rama y la PR coinciden con el informe del revisor. Si el árbol no está limpio, detente e informa. Un ticket solo cuenta como `done` si el revisor lo deja en `done` con `Revisión: superada` y el informe dice qué comprobaciones se han pasado. Si falta, pídeselo.
 
 6. Resume el resultado en una línea: resultado, revisión, rama, PR, criterios pendientes y tickets creados.
 
@@ -138,13 +140,29 @@ Solo si el usuario lo acepta, por ejemplo porque Codex no está instalado o ha a
 
 > Trabaja en `<ruta absoluta del repositorio>`. Lee `.claude/skills/auto-implement/references/subagente.md` y síguelo para implementar el ticket `<ruta del ticket>` sobre la rama base `<rama base>`.
 
+Añade «Es el único ticket» si lo es. Las correcciones de «Estándares de la pila» las hace otro subagente `general-purpose`.
+
+### Estándares de la pila
+
+Hazlo al acabar la lista o detenerte, si tenía más de un ticket y alguno ha quedado en `done`. Comprueba antes el consumo como en el punto 8. Si no hay margen, sáltatelo y dilo en el informe final.
+
+1. Lanza un subagente `general-purpose` con `sonnet` y este prompt:
+
+   > Trabaja en `<ruta absoluta del repositorio>`. Sigue la sección «Estándares de la pila» de `.claude/skills/auto-implement/references/revisor.md`. Rama base inicial: `<base>`. Última rama: `<última rama en done>`. Archivo de hallazgos: `<temporal>/estandares.md`.
+
+2. Si responde `Estándares: sin hallazgos`, has terminado. Si hay hallazgos, lanza una sesión nueva de Codex con la orden del punto 1 del bucle, `-o "<temporal>/estandares-correcciones.txt"`, un registro nuevo y este mensaje:
+
+   > Crea la rama `estandares-<primer NN>-<último NN>` desde `<última rama en done>`. Lee `<temporal>/estandares.md` y corrige cada hallazgo en commits pequeños, sin cambiar el comportamiento ni los tests de aceptación. Si uno es falso, explica por qué. Pasa los tipos, el lint y los tests. No hagas push ni crees la PR. Termina con una línea por hallazgo y la última línea de cada comprobación.
+
+3. Comprueba que el árbol está limpio y avisa al mismo subagente con `SendMessage`: «Las correcciones están hechas en la rama `<rama>`. El detalle está en `<temporal>/estandares-correcciones.txt`. Sigue con el punto 3». Los hallazgos de gravedad baja van a lo pendiente del informe final.
+
 ## 4. Informe final
 
 Al terminar la lista o al detenerte, vuelve a la rama inicial con `git switch` si el árbol está limpio y muestra:
 
-- Una tabla con cada ticket: resultado, PR, qué encontró la revisión y corrigió Codex y criterios sin cumplir.
+- Una tabla con cada ticket: resultado, PR, número de hallazgos corregidos y criterios sin cumplir. Añade la PR de estándares, si la hay.
 - Las ramas sin PR porque no superaron la revisión, con el motivo.
-- Antes de fusionar: el orden de las PR, lo que hay que probar a mano y lo que cambia al desplegar.
+- Antes de fusionar: el orden de las PR y un aviso de que cada una trae lo que hay que probar a mano y lo que cambia al desplegar. Copia esas listas solo para las ramas sin PR.
 - Los tickets creados, separando `needs-human` de `ready-for-agent`.
 - Una lista numerada con los supuestos y otra, que continúa la numeración, con lo pendiente sin ticket. Una línea por punto, con su ticket de origen. Di al usuario que puede responder con los números que quiera cambiar o convertir en ticket, y que el resto se da por bueno.
 - Si te has detenido, el motivo con la salida de `consumo.mjs` o `consumo-codex.mjs` y los tickets que faltan. Sugiere `/auto-implement <tickets restantes>` en una sesión nueva, e indica si hay que fusionar antes la pila.
@@ -152,6 +170,6 @@ Al terminar la lista o al detenerte, vuelve a la rama inicial con `git switch` s
 ## Reglas
 
 - No implementes nada tú. Todo el código lo escribe Codex, también las correcciones. La única excepción es «Sin Codex».
-- No publiques ninguna rama que no haya superado la revisión. Además, un hook impide crear la PR si fallan los tipos, el lint o los tests.
+- No publiques ninguna rama que no haya superado la revisión. Además, un hook impide crear la PR si falla alguno de los scripts `typecheck`, `lint` o `test` que tenga el proyecto.
 - No hagas merge de ninguna PR ni despliegues.
 - No modifiques tickets ajenos a la lista, salvo para crear los nuevos o completar uno que ya trate lo mismo.
