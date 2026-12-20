@@ -1,10 +1,28 @@
 # Claudio skills
 
-Skills en castellano para mister claudio para llevar una funcionalidad desde la idea hasta el código revisado.
+Con estas skills en castellano puedes llevar una funcionalidad desde la idea hasta el código revisado en Claude Code y Codex.
 
 Están basadas en [mattpocock/skills](https://github.com/mattpocock/skills), adaptadas al castellano y a un flujo que guarda todo en archivos locales, sin gestor de incidencias.
 
-## Flujo
+## Uso en Codex
+
+Abre el repositorio en Codex y escribe `$` para elegir una de las diez [skills de proyecto](.agents/skills/). Si ya tenías una sesión abierta, inicia una nueva. Para usarlas en otro repositorio, copia las diez carpetas a su directorio `.agents/skills/` conservando los scripts y las referencias.
+
+```txt
+$grill-me Quiero añadir una papelera
+$to-spec .decisiones/01-papelera.md
+$to-tickets .especificaciones/01-papelera.md
+$implement 01
+$review main
+```
+
+También puedes usar `$mapa ¿Dónde se guardan los cambios?` (requiere Git y Node), `$ponytail lite` y `$unslop <texto>`. La adaptación de [ponytail](.agents/skills/ponytail/LICENSE) conserva la licencia MIT de DietrichGebert.
+
+- `$create-standards` prepara `AGENTS.md` y `CODING_STANDARDS.md`.
+- `$auto-implement 12-15` trabaja en serie. Si Codex no proporciona datos de cuota, pregunta si puede continuar sin ese control. No utiliza la barra de Claude.
+- Si no hay subagentes disponibles, la implementación por lotes y la revisión se hacen en la sesión actual. La publicación de ramas y PR requiere autorización.
+
+## Flujo en Claude Code
 
 ```txt
 /grill-me    →  .decisiones/
